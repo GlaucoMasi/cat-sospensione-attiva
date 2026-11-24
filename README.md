@@ -66,7 +66,7 @@ Per bilanciare il carico, **A** cura anche l'assemblaggio finale della relazione
 
 Se si lavora in momenti del tutto separati: A → B → C, con A che torna infine sul punto 4.
 
-## Come collaboriamo
+## Workflow con Git
 
 Su `main` non si lavora direttamente: ogni modifica parte da un branch e torna su `main` con un merge.
 

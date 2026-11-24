@@ -9,7 +9,7 @@ Progetto di gruppo di Controlli Automatici T: Tipologia b, Traccia 1. La traccia
 
 ## Convenzioni
 - Divisione del lavoro e file di competenza di ciascuno (A, B, C): vedi README. Non modificare i file di un altro ruolo senza dirlo.
-- Git: mai committare direttamente su `main`; un branch per ogni modifica, poi merge in `main` (vedi "Come collaboriamo" nel README).
+- Git: mai committare direttamente su `main`; un branch per ogni modifica, poi merge in `main` (vedi "Workflow con Git" nel README).
 - Lingua: italiano (relazione, commenti, messaggi di commit).
 - I parametri numerici stanno in un solo file in `code/` e tutti gli script li prendono da lì.
 - Le figure della relazione si generano dagli script e si salvano direttamente in `report/figs/` (PDF o PNG), mai a mano.
