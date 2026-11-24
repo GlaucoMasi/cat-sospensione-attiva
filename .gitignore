@@ -1,0 +1,32 @@
+# Traccia e template del prof: non caricarli su GitHub
+traccia/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+report/*.pdf
+
+# Matlab
+*.asv
+*.mex*
+slprj/
+*.slxc
+*.autosave
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
