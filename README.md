@@ -10,7 +10,7 @@ La struttura segue quella richiesta per la consegna finale (cartella OneDrive):
 
 ```
 report/        codice LaTeX della relazione (main.tex) + figs/ con le figure
-code/          script (Matlab o Python) + README.txt con gli script da eseguire
+code/          script MATLAB + README.txt con gli script da eseguire (main.m esegue tutto)
 traccia/       PDF della traccia e del template (non consegnare)
 ```
 
@@ -37,13 +37,34 @@ Alla consegna vanno aggiunti `report_gruppo_XX.pdf` (compilato da `report/main.t
 |---|---|---|---|---|---|---|---|
 | 300 kg | 2500 N s/m | 15000 N/m | 400 N s/m | 2 | 0.20 m/s | 9.81 m/s² | −0.15 m |
 
-## Gruppo
+## Divisione del lavoro
 
-| Membro | Compiti |
-|---|---|
-| Glauco Masi | |
-| | |
-| | |
+| Ruolo | Membro | Punti | Può iniziare subito | Consegna | Ore stimate |
+|---|---|---|---|---|---|
+| **A** – Modello e simulazioni lineari | | 1, 2, 4 | equilibrio, linearizzazione, G(s), script dei segnali | modello lineare, simulazioni del punto 4, relativa sezione LaTeX | 6–9 h (+2–3 h assemblaggio) |
+| **B** – Regolatore | | 3 | traduzione delle specifiche in vincoli; progetto appena arriva il modello da A | controllore, verifica delle 6 specifiche, relativa sezione LaTeX | 8–13 h |
+| **C** – Simulazioni non lineari | | 5 | modello non lineare, preparazione di prove ed esplorazioni | simulazioni e confronti, relativa sezione LaTeX | 8–13 h |
+
+Per bilanciare il carico, **A** cura anche l'assemblaggio finale della relazione, questo README e la verifica che tutti gli script girino da zero (`main.m`). Budget: **circa 10–12 ore a testa**. L'animazione opzionale non è inclusa.
+
+### File di competenza
+
+| File | Ruolo | Lascia nel workspace |
+|---|---|---|
+| `code/parametri.m` | – | parametri della traccia |
+| `code/modello.m` | A | `xe, ue, A, B, C, D, G` |
+| `code/regolatore.m` | B | `R, L` |
+| `code/test_lineare.m` | A | – |
+| `code/dinamica_nl.m`, `code/test_nonlineare.m` | C | – |
+
+### Ordine di lavoro
+
+1. **A** completa e pusha subito i punti 1–2 (`modello.m`).
+2. **B** progetta il regolatore, mentre **C** prepara il simulatore non lineare.
+3. **B** pusha una prima versione funzionante di `regolatore.m`: A e C iniziano le prove.
+4. Con il regolatore definitivo, A e C aggiornano risultati e figure.
+
+Se si lavora in momenti del tutto separati: A → B → C, con A che torna infine sul punto 4.
 
 ## Note dalla traccia
 

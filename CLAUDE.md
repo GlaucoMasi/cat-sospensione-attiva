@@ -4,10 +4,11 @@ Progetto di gruppo di Controlli Automatici T: Tipologia b, Traccia 1. La traccia
 
 ## Struttura
 - `report/main.tex` – relazione in LaTeX. Deve seguire la struttura del template del prof (stesse sezioni, stesso ordine); le figure vanno in `report/figs/`.
-- `code/` – script del progetto; `code/README.txt` dice quali script eseguire e va tenuto aggiornato.
+- `code/` – script MATLAB (Simulink solo se serve davvero). Ogni script esegue quelli da cui dipende (`modello` → `regolatore` → test); `main.m` esegue tutto; `code/README.txt` dice quali script eseguire e va tenuto aggiornato.
 - `traccia/` – PDF di traccia e template, da non committare.
 
 ## Convenzioni
+- Divisione del lavoro e file di competenza di ciascuno (A, B, C): vedi README. Non modificare i file di un altro ruolo senza dirlo.
 - Lingua: italiano (relazione, commenti, messaggi di commit).
 - I parametri numerici stanno in un solo file in `code/` e tutti gli script li prendono da lì.
 - Le figure della relazione si generano dagli script e si salvano direttamente in `report/figs/` (PDF o PNG), mai a mano.
