@@ -2,7 +2,7 @@
 
 Progetto di **Controlli Automatici T** (prof. Notarstefano), Tipologia b – Traccia 1: controllo di una sospensione attiva di un veicolo.
 
-Traccia e template della relazione sono in `traccia/`.
+La traccia completa è in [`traccia/sospensione_attiva_1.md`](traccia/sospensione_attiva_1.md); il template della relazione è già in `report/main.tex`.
 
 ## Struttura
 
@@ -11,7 +11,7 @@ La struttura segue quella richiesta per la consegna finale (cartella OneDrive):
 ```
 report/        codice LaTeX della relazione (main.tex) + figs/ con le figure
 code/          script MATLAB + README.txt con gli script da eseguire (main.m esegue tutto)
-traccia/       PDF della traccia e del template (non consegnare)
+traccia/       testo della traccia in Markdown (non va consegnato)
 ```
 
 Alla consegna vanno aggiunti `report_gruppo_XX.pdf` (compilato da `report/main.tex`), `report/` e `code/`.

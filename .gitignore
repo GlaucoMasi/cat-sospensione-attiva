@@ -1,5 +1,5 @@
-# Traccia e template del prof: non caricarli su GitHub
-traccia/
+# PDF originali del prof: in repo c'è la versione Markdown
+traccia/*.pdf
 
 # LaTeX
 *.aux
