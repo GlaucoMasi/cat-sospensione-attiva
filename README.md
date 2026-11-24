@@ -66,6 +66,38 @@ Per bilanciare il carico, **A** cura anche l'assemblaggio finale della relazione
 
 Se si lavora in momenti del tutto separati: A → B → C, con A che torna infine sul punto 4.
 
+## Come collaboriamo
+
+Su `main` non si lavora direttamente: ogni modifica parte da un branch e torna su `main` con un merge.
+
+1. **Parti da `main` aggiornato** e crea un branch con un nome che dica cosa fai:
+   ```bash
+   git switch main
+   git pull
+   git switch -c modello-equilibrio
+   ```
+2. **Lavora e committa** quanto vuoi sul branch. Pusha anche il branch, così gli altri vedono a che punto sei:
+   ```bash
+   git add -A
+   git commit -m "Calcolo coppia di equilibrio"
+   git push -u origin modello-equilibrio
+   ```
+3. **Quando funziona, fai il merge in `main`**:
+   ```bash
+   git switch main
+   git pull
+   git merge modello-equilibrio
+   git push
+   git branch -d modello-equilibrio
+   ```
+
+Regole semplici:
+- Prima di fare il merge, controlla che `main.m` giri ancora: su `main` deve sempre funzionare tutto.
+- Ognuno tocca i propri file (vedi [File di competenza](#file-di-competenza)): così i conflitti sono rari. Se devi modificare un file di un altro, avvisalo prima.
+- `report/main.tex` è condiviso: ognuno scrive solo nella propria sezione e fa merge spesso, per non accumulare conflitti.
+- Branch piccoli e di vita breve: meglio tre merge al giorno che uno a settimana.
+- Messaggi di commit in italiano, che dicano cosa cambia.
+
 ## Note dalla traccia
 
 - Massimo 3 studenti per gruppo.
