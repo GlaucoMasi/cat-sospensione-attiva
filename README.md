@@ -41,9 +41,9 @@ Alla consegna vanno aggiunti `report_gruppo_XX.pdf` (compilato da `report/main.t
 
 | Ruolo | Membro | Punti | Può iniziare subito | Consegna | Ore stimate |
 |---|---|---|---|---|---|
-| **A** – Modello e simulazioni lineari | | 1, 2, 4 | equilibrio, linearizzazione, G(s), script dei segnali | modello lineare, simulazioni del punto 4, relativa sezione LaTeX | 6–9 h (+2–3 h assemblaggio) |
-| **B** – Regolatore | | 3 | traduzione delle specifiche in vincoli; progetto appena arriva il modello da A | controllore, verifica delle 6 specifiche, relativa sezione LaTeX | 8–13 h |
-| **C** – Simulazioni non lineari | | 5 | modello non lineare, preparazione di prove ed esplorazioni | simulazioni e confronti, relativa sezione LaTeX | 8–13 h |
+| **A** – Modello e simulazioni lineari | Emil (@emilalves) | 1, 2, 4 | equilibrio, linearizzazione, G(s), script dei segnali | modello lineare, simulazioni del punto 4, relativa sezione LaTeX | 6–9 h (+2–3 h assemblaggio) |
+| **B** – Regolatore | Rebecca (@rebeccavicenzi) | 3 | traduzione delle specifiche in vincoli; progetto appena arriva il modello da A | controllore, verifica delle 6 specifiche, relativa sezione LaTeX | 8–13 h |
+| **C** – Simulazioni non lineari | Glauco (@GlaucoMasi) | 5 | modello non lineare, preparazione di prove ed esplorazioni | simulazioni e confronti, relativa sezione LaTeX | 8–13 h |
 
 Per bilanciare il carico, **A** cura anche l'assemblaggio finale della relazione, questo README e la verifica che tutti gli script girino da zero (`main.m`). Budget: **circa 10–12 ore a testa**. L'animazione opzionale non è inclusa.
 
