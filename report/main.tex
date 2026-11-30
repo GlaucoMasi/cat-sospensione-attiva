@@ -43,8 +43,8 @@
 	\tikzstyle{pinstyle} = [pin edge={to-,thin,black}]
 
 \newcommand{\courseacronym}{CAT}
-\newcommand{\coursename}{Linea Guida Report\\Controlli Automatici - T}
-\newcommand{\tipology}{b}
+\newcommand{\coursename}{ Report\\Controlli Automatici - T}
+\newcommand{\tipology}{b }
 \newcommand{\trace}{1}
 \newcommand{\projectname}{Controllo di una sospensione attiva di un veicolo}
 \newcommand{\group}{\dots}
@@ -53,14 +53,13 @@
 \title{ \vspace{-1in}
 		\huge \strut \coursename \strut 
 		\\
-		\Large  \strut Progetto Tipologia \tipology - Traccia \trace 
+		\Large  \strut Progetto Tipologia b - Traccia \trace 
 		\\
 		\Large  \strut \projectname\strut
 		\\
-		\Large  \strut Gruppo \group\strut
-		\vspace{-0.4cm}
+	
 }
-\author{Autore, \dots}
+\author{Autori: Vicenzi Rebecca, Masi Glauco, Alves Emil }
 \date{}
 
 \begin{document}
@@ -68,133 +67,100 @@
 \maketitle
 \vspace{-0.5cm}
 
-Il progetto riguarda il controllo di \dots, la cui dinamica viene descritta dalle seguenti equazioni differenziali 
-%
+Il progetto riguarda il controllo della dinamica verticale di una sospensione attiva, modellata come una massa $m$ collegata a una base fissa mediante una molla lineare e uno smorzatore non lineare. Lo spostamento $z$ e la forza dell'attuatore $u$ sono positivi verso l'alto; $z=0$ corrisponde alla molla indeformata. La dinamica \`e descritta da
 \begin{subequations}\label{eq:system}
 \begin{align}
-	\dots,
+    \dot z &= v,\\
+    m\dot v &= -mg-kz-c(v)v+u,
 \end{align}
 \end{subequations}
-%
-dove \dots rappresenta \dots.
-
+dove $v$ \`e la velocit\`a verticale, $g$ l'accelerazione di gravit\`a e
+\begin{equation}\label{eq:p1_smorzamento}
+    c(v)=b+\beta\left(\frac{v}{v_0}\right)^2
+    +\beta\eta\sin^2\left(\eta\frac{v}{v_0}\right).
+\end{equation}
+I parametri forniti dalla traccia sono: $m=300\,\mathrm{kg}$, $b=2500\,\mathrm{N\,s/m}$, $k=15000\,\mathrm{N/m}$, $\beta=400\,\mathrm{N\,s/m}$, $\eta=2$, $v_0=0.20\,\mathrm{m/s}$ e $g=9.81\,\mathrm{m/s^2}$. L'uscita misurabile \`e lo spostamento $z$.
 
 \section{Espressione del sistema in forma di stato e calcolo del sistema linearizzato intorno ad una coppia di equilibrio}
 
-Innanzitutto, esprimiamo il sistema~\eqref{eq:system} nella seguente forma di stato
-%
-\begin{subequations}
-\begin{align}\label{eq:state_form}
-	\dot{x} &= f(x,u)
-	\\
-	y &= h(x,u).
-\end{align}
-\end{subequations}
-%
-Pertanto, andiamo individuare lo stato $x$, l'ingresso $u$ e l'uscita $y$ del sistema come segue 
-%
-\begin{align*}
-	x := \dots, \quad u := \dots, \quad y := \dots.
-\end{align*}
-%
-Coerentemente con questa scelta, ricaviamo dal sistema~\eqref{eq:system} la seguente espressione per le funzioni $f$ ed $h$
-%
-\begin{align*}
-	f(x,u) &:= \dots
-	\\
-	h(x,u) &:= \dots.
-\end{align*}
-%
-Una volta calcolate $f$ ed $h$ esprimiamo~\eqref{eq:system} nella seguente forma di stato
-%
+Definiamo il vettore di stato $x=[x_1\;\;x_2]^\top=[z\;\;v]^\top \in \mathbb{R}^2$, l'ingresso $u \in \mathbb{R}$ e l'uscita $y=z=x_1 \in \mathbb{R}$, dove $x_1$ rappresenta lo spostamento rispetto alla posizione indeformata della molla (in $\mathrm{m}$) e $x_2$ la velocit\`a verticale (in $\mathrm{m/s}$). Il sistema in forma di stato \`e dato da
 \begin{subequations}\label{eq:our_system_state_form}
-\begin{align}
-	\begin{bmatrix}
-		\dot{x}_1
-		\\
-		\dots
-	\end{bmatrix} &= \dots \label{eq:state_form_1}
-	\\
-	y &= \dots.
+\begin{align}\label{eq:state_form}
+    \dot x &= f(x,u),\\
+    y &= h(x,u),
 \end{align}
 \end{subequations}
-%
-Per trovare la coppia di equilibrio $(x_e, u_e)$ di~\eqref{eq:our_system_state_form}, andiamo a risolvere il seguente sistema di equazioni
-%
-\begin{align}
-	\dots,
-\end{align}
-%
-dal quale otteniamo
-%
-\begin{align}
-	x_e := \dots,  \quad u_e = \dots.\label{eq:equilibirum_pair}
-\end{align}
-%
-Definiamo le variabili alle variazioni $\delta x$, $\delta u$ e $\delta y$ come 
-%
-\begin{align*}
-	\delta x &= \dots, 
-	\quad
-	\delta u = \dots, 
-	\quad
-	\delta y = \dots.
-\end{align*}
-%
-L'evoluzione del sistema espressa nelle variabili alle variazioni pu\`o essere approssimativamente descritta mediante il seguente sistema lineare
-%
+con
+\begin{equation}
+    f(x,u)=\begin{bmatrix}
+        x_2\\
+        -g-\dfrac{k}{m}x_1-\dfrac{c(x_2)x_2}{m}+\dfrac{u}{m}
+    \end{bmatrix},
+    \qquad h(x,u)=x_1.
+\end{equation}
+
+Imponendo la condizione di equilibrio $f(x_e,u_e)=0$, con $x_e=[z_e\;\;v_e]^\top$, ricaviamo $v_e=0$ e $u_e=mg+kz_e$. Sostituendo $z_e=-0.15\,\mathrm{m}$ e i parametri della traccia, otteniamo la coppia di equilibrio
+\begin{equation}\label{eq:equilibirum_pair}
+    x_e=\begin{bmatrix}-0.15\\0\end{bmatrix},
+    \qquad u_e=693\,\mathrm{N},
+    \qquad y_e=h(x_e,u_e)=-0.15\,\mathrm{m}.
+\end{equation}
+
+Introduciamo quindi le variabili incrementali $\delta x=x-x_e$, $\delta u=u-u_e$ e $\delta y=y-y_e$. Linearizzando il sistema intorno a $(x_e,u_e)$, otteniamo il modello linearizzato
 \begin{subequations}\label{eq:linearized_system}
 \begin{align}
-	\delta \dot{x} &= A\delta x + B\delta u
-	\\
-	\delta y &= C\delta x + D\delta u,
+    \delta\dot x &= A\delta x+B\delta u,\\
+    \delta y &= C\delta x+D\delta u.
 \end{align}
 \end{subequations}
-%
-dove le matrici $A$, $B$, $C$ e $D$ vengono calcolate come
-%
+Per calcolare le matrici jacobiane, deriviamo il termine di smorzamento non lineare rispetto a $v$:
+\begin{equation}
+    \frac{d}{dv}[c(v)v]=c(v)+v c'(v),\qquad
+    c'(v)=\frac{2\beta v}{v_0^2}
+    +\frac{2\beta\eta^2}{v_0}
+      \sin\left(\eta\frac{v}{v_0}\right)
+      \cos\left(\eta\frac{v}{v_0}\right).
+\end{equation}
+Valutando la derivata in $v_e=0$ (dove $c(0)=b$), si ha $\left.\frac{d}{dv}[c(v)v]\right|_{v=0}=b$ e dunque $A_{22}=-b/m$. Le matrici del sistema linearizzato risultano
 \begin{subequations}\label{eq:matrices}
 \begin{align}
-	A &= \dots
-	\\
-	B &= \dots
-	\\
-	C &= \dots
-	\\
-	D &= \dots.
+    A&=\left.\frac{\partial f}{\partial x}\right|_{(x_e,u_e)}
+      =\begin{bmatrix}0&1\\-k/m&-b/m\end{bmatrix}
+      =\begin{bmatrix}0&1\\-50&-25/3\end{bmatrix},\\
+    B&=\left.\frac{\partial f}{\partial u}\right|_{(x_e,u_e)}
+      =\begin{bmatrix}0\\1/m\end{bmatrix}
+      =\begin{bmatrix}0\\1/300\end{bmatrix},\\
+    C&=\left.\frac{\partial h}{\partial x}\right|_{(x_e,u_e)}
+      =\begin{bmatrix}1&0\end{bmatrix},\\
+    D&=\left.\frac{\partial h}{\partial u}\right|_{(x_e,u_e)}=0.
 \end{align}
 \end{subequations}
-%
+
 \section{Calcolo Funzione di Trasferimento}
 
-In questa sezione, andiamo a calcolare la funzione di trasferimento $G(s)$ dall'ingresso $\delta u$ all'uscita $\delta y$ mediante la seguente formula 
-%
-%
-\begin{align}\label{eq:transfer_function}
-G(s) = \dots = \dots.
-\end{align}
-%
-Dunque il sistema linearizzato~\eqref{eq:linearized_system} è caratterizzato dalla funzione di trasferimento~\eqref{eq:transfer_function} con $\dots$ poli $p_1 = \cdots, \cdots$ e $\dots$ zeri $z_i =\cdots$. In Figura \dots mostriamo il corrispondente diagramma di Bode.
+A partire dalla rappresentazione in spazio di stato linearizzata, la funzione di trasferimento dall'ingresso $\delta u$ all'uscita $\delta y$ \`e data da
+\begin{equation}\label{eq:transfer_function}
+    G(s)=C(sI-A)^{-1}B+D
+        =\frac{1/m}{s^2+(b/m)s+k/m}
+        =\frac{1}{300s^2+2500s+15000}.
+\end{equation}
+Il sistema non presenta zeri finiti e ha due poli complessi coniugati a parte reale negativa:
+\begin{equation}
+    p_{1,2}=-\frac{b}{2m}\pm j\sqrt{\frac{k}{m}-\frac{b^2}{4m^2}}
+       \simeq -4.17 \pm j\,5.71.
+\end{equation}
+Il modello linearizzato \`e dunque asintoticamente stabile, con guadagno statico pari a
+\begin{equation}
+    G(0)=\frac{1}{k}=\frac{1}{15000}\,\mathrm{m/N} \simeq -83.5\,\mathrm{dB}.
+\end{equation}
+In Figura~\ref{fig:p2_bode_G} mostriamo il diagramma di Bode di $G(s)$, dal quale si osserva alle alte frequenze l'andamento asintotico con pendenza di $-40\,\mathrm{dB/decade}$ per il modulo e fase a $-180^\circ$.
 
-\dots
-
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
-    \fbox{\parbox{0.35\textwidth}{\vspace{1.9cm} Placeholder \vspace{1.9cm}}}
-    \caption{Caption.}
-    \label{fig:bode_diagram}
+    \includegraphics[width=0.85\textwidth]{figs/p2_bode_G.pdf}
+    \caption{Diagramma di Bode di $G(s)$, dall'ingresso di forza incrementale allo spostamento incrementale.}
+    \label{fig:p2_bode_G}
 \end{figure}
-
-\dots\\
-
-Inoltre, \dots
-
-\dots
-
-\dots
-
-\dots
-
 
 \section{Mappatura specifiche del regolatore}
 \label{sec:specifications}
