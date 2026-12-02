@@ -26,8 +26,9 @@ Script:
   verifica_modello.m controlli dei punti 1-2 ed esportazione del Bode
   regolatore.m       punto 3: progetto del regolatore R(s), da completare
   test_lineare.m     punto 4: test sul sistema linearizzato, da completare
-  dinamica_nl.m      punto 5: dinamica non lineare f(x,u), da completare
-  test_nonlineare.m  punto 5: test sul sistema non lineare, da completare
+  dinamica_nl.m      punto 5: dinamica non lineare f(x,u)
+  test_nonlineare.m  punto 5: controllo di dinamica_nl (fatto);
+                     prove sul sistema non lineare da completare
   main.m             sequenza completa prevista, non ancora una validazione
 
 Per la futura esecuzione completa aprire code in MATLAB ed eseguire main.m,
