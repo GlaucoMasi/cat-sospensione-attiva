@@ -21,6 +21,9 @@ end
 
 %% Simulazione del sistema non lineare (simulatore_nl.slx)
 
+% scostamento della condizione iniziale dall'equilibrio (x0 = xe + dx0)
+dx0 = [0; 0];
+
 % con riferimento nullo il sistema deve restare nell'equilibrio
 W = 0;
 out = sim('simulatore_nl', 'StopTime', '2', 'MaxStep', '1e-3');
@@ -52,3 +55,78 @@ fprintf('simmetria: picco con +W = %g m, con -W = %g m\n', ...
 W = 5e-3;
 
 % TODO: prove con d e n, confronto con il lineare
+
+%% Esplorazione delle condizioni iniziali
+
+% con w = 0 si parte da xe + dx0 e si guarda se y_tilde torna a zero
+W = 0;
+dz0_prova = linspace(-0.3, 0.3, 11);
+dv0_prova = linspace(-3, 3, 11);
+converge = zeros(length(dz0_prova), length(dv0_prova));
+
+for ii = 1:length(dz0_prova)
+    for jj = 1:length(dv0_prova)
+        dx0 = [dz0_prova(ii); dv0_prova(jj)];
+        out = sim('simulatore_nl', 'StopTime', '3', 'MaxStep', '1e-3');
+        t_ic = out.y_tilde.Time;
+        y_ic = squeeze(out.y_tilde.Data);
+        % convergenza: |y_tilde| <= 1e-4 m nell'ultimo mezzo secondo
+        converge(ii,jj) = max(abs(y_ic(t_ic >= 2.5))) <= 1e-4;
+    end
+end
+fprintf('condizioni iniziali: convergono %d su %d\n', sum(converge(:)), numel(converge));
+
+[DV0, DZ0] = meshgrid(dv0_prova, dz0_prova);
+figure;
+plot(DZ0(converge == 1), DV0(converge == 1), 'go');
+hold on;
+plot(DZ0(converge == 0), DV0(converge == 0), 'rx');
+grid on, zoom on;
+xlabel('\delta z_0 [m]');
+ylabel('\delta v_0 [m/s]');
+title('Condizioni iniziali che convergono all''equilibrio (w = 0)');
+
+dx0 = [0; 0];
+
+%% Range di ampiezze del riferimento
+
+% gradini di ampiezza crescente: fino a dove valgono S% <= 20% e Ta,5% <= 0.30 s
+W_prova = logspace(log10(5e-3), log10(0.5), 15);
+S_W = zeros(size(W_prova));
+Ta_W = zeros(size(W_prova));
+
+for ii = 1:length(W_prova)
+    W = W_prova(ii);
+    out = sim('simulatore_nl', 'StopTime', '2', 'MaxStep', '1e-3');
+    info_W = stepinfo(squeeze(out.y_tilde.Data), out.y_tilde.Time, 'SettlingTimeThreshold', 0.05);
+    S_W(ii) = info_W.Overshoot;
+    Ta_W(ii) = info_W.SettlingTime;
+    fprintf('W = %.4f m: S%% = %.2f %%, Ta,5%% = %.3f s\n', W, S_W(ii), Ta_W(ii));
+end
+
+ok_W = (S_W <= 20) & (Ta_W <= 0.30);
+if all(ok_W)
+    fprintf('specifiche rispettate per tutte le ampiezze provate\n');
+elseif ~ok_W(1)
+    fprintf('specifiche non rispettate neanche con W = %.4f m\n', W_prova(1));
+else
+    fprintf('specifiche rispettate fino a W = %.4f m\n', W_prova(find(~ok_W, 1) - 1));
+end
+
+figure;
+subplot(2,1,1);
+semilogx(W_prova, S_W, 'b-o');
+hold on;
+semilogx(W_prova, 20*ones(size(W_prova)), 'r--');
+grid on, zoom on;
+ylabel('S%');
+title('Prestazioni al variare dell''ampiezza del gradino');
+subplot(2,1,2);
+semilogx(W_prova, Ta_W, 'b-o');
+hold on;
+semilogx(W_prova, 0.30*ones(size(W_prova)), 'r--');
+grid on, zoom on;
+xlabel('W [m]');
+ylabel('T_{a,5%} [s]');
+
+W = 5e-3;
