@@ -29,6 +29,9 @@ W = 0;
 out = sim('simulatore_nl', 'StopTime', '2', 'MaxStep', '1e-3');
 fprintf('W = 0: max |y_tilde| = %g m\n', max(abs(out.y_tilde.Data)));
 
+% schema a blocchi per la relazione
+print('-ssimulatore_nl', '-dpdf', fullfile(cartella_figure, 'p5_schema_nl.pdf'));
+
 % prova nominale: gradino di riferimento di ampiezza W
 W = 5e-3;
 out = sim('simulatore_nl', 'StopTime', '2', 'MaxStep', '1e-3');
@@ -130,3 +133,21 @@ xlabel('W [m]');
 ylabel('T_{a,5%} [s]');
 
 W = 5e-3;
+
+%% Smorzamento non lineare c(v)
+
+% c(v) cresce con |v|: con gradini più grandi le velocità sono maggiori
+% e il sistema non lineare è più smorzato del linearizzato (c(0) = b)
+v_c = linspace(-1, 1, 500);
+c_v = c_smorzamento(v_c);
+
+figura_c = figure;
+plot(v_c, c_v, 'b');
+hold on;
+plot(v_c, b*ones(size(v_c)), 'r--');
+grid on, zoom on;
+xlabel('v [m/s]');
+ylabel('c(v) [N s/m]');
+legend('c(v)', 'b = c(0)');
+title('Coefficiente di smorzamento non lineare');
+exportgraphics(figura_c, fullfile(cartella_figure, 'p5_smorzamento_c.pdf'), 'ContentType', 'vector');
