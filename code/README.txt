@@ -27,8 +27,10 @@ Script:
   regolatore.m       punto 3: progetto del regolatore R(s), da completare
   test_lineare.m     punto 4: test sul sistema linearizzato, da completare
   dinamica_nl.m      punto 5: dinamica non lineare f(x,u)
-  test_nonlineare.m  punto 5: controllo di dinamica_nl (fatto);
-                     prove sul sistema non lineare da completare
+  simulatore_nl.slx  punto 5: schema Simulink dell'anello chiuso con il
+                     sistema non lineare (usa R, xe, ue, ye, W, p dal workspace)
+  test_nonlineare.m  punto 5: controllo di dinamica_nl, prova nominale e
+                     simmetria con simulatore_nl.slx; prove con d e n da completare
   main.m             sequenza completa prevista, non ancora una validazione
 
 Per la futura esecuzione completa aprire code in MATLAB ed eseguire main.m,

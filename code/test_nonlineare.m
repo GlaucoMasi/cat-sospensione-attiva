@@ -19,4 +19,36 @@ for ii = 1:length(v_prova)
     fprintf('v = %.2f m/s: differenza con f_modello = %g\n', v_prova(ii), differenza);
 end
 
-% TODO: prove sul non lineare
+%% Simulazione del sistema non lineare (simulatore_nl.slx)
+
+% con riferimento nullo il sistema deve restare nell'equilibrio
+W = 0;
+out = sim('simulatore_nl', 'StopTime', '2', 'MaxStep', '1e-3');
+fprintf('W = 0: max |y_tilde| = %g m\n', max(abs(out.y_tilde.Data)));
+
+% prova nominale: gradino di riferimento di ampiezza W
+W = 5e-3;
+out = sim('simulatore_nl', 'StopTime', '2', 'MaxStep', '1e-3');
+t_nl = out.y_tilde.Time;
+y_nl = squeeze(out.y_tilde.Data);
+
+% S% e Ta,5% rispetto al valore finale raggiunto (ultimo campione)
+info_nl = stepinfo(y_nl, t_nl, 'SettlingTimeThreshold', 0.05);
+fprintf('non lineare: S%% = %.2f %%, Ta,5%% = %.3f s, e_inf = %g m\n', ...
+    info_nl.Overshoot, info_nl.SettlingTime, W - y_nl(end));
+
+figure;
+plot(t_nl, y_nl, 'b');
+grid on, zoom on;
+xlabel('t [s]');
+ylabel('y_{tilde} [m]');
+title('Risposta al gradino del sistema non lineare');
+
+% con -W la risposta deve essere speculare
+W = -5e-3;
+out_meno = sim('simulatore_nl', 'StopTime', '2', 'MaxStep', '1e-3');
+fprintf('simmetria: picco con +W = %g m, con -W = %g m\n', ...
+    max(y_nl), -min(out_meno.y_tilde.Data));
+W = 5e-3;
+
+% TODO: prove con d e n, confronto con il lineare
