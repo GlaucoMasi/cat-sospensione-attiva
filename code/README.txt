@@ -28,10 +28,14 @@ Script:
   test_lineare.m     punto 4: test sul sistema linearizzato, da completare
   dinamica_nl.m      punto 5: dinamica non lineare f(x,u)
   simulatore_nl.slx  punto 5: schema Simulink dell'anello chiuso con il
-                     sistema non lineare (usa R, xe, ue, ye, W, dx0, p dal workspace)
-  test_nonlineare.m  punto 5: controllo di dinamica_nl, prova nominale e
-                     simmetria con simulatore_nl.slx, condizioni iniziali che
-                     convergono, range di W; prove con d e n da completare
+                     sistema non lineare (usa R, xe, ue, ye, W, dx0, d_in, n_in,
+                     p dal workspace; d_in e n_in sono matrici [t, valore])
+  test_nonlineare.m  punto 5: controllo di dinamica_nl, prova nominale, prova
+                     lenta con il solo d, prova con w, d, n, condizioni iniziali
+                     che convergono, range di W; salva le figure p5_* in
+                     report/figs. Per il confronto col lineare usa la struct lin
+                     (lin.nominale, lin.solo_d, lin.tutti con t, dy, u) lasciata
+                     da test_lineare.m; se manca, mostra solo il non lineare
   main.m             sequenza completa prevista, non ancora una validazione
 
 Per la futura esecuzione completa aprire code in MATLAB ed eseguire main.m,
