@@ -1,6 +1,8 @@
 % Punto 5 (C): prove sul modello non lineare (nominale, solo d, tutti i segnali),
 % regione di convergenza delle condizioni iniziali, range di ampiezze del riferimento.
-regolatore;
+% Richiama test_lineare, da cui prende F, i segnali t_p4, d_p4, n_p4 e le risposte
+% lineari y_d_p4 e y_p4 per il confronto.
+test_lineare;
 
 % parametri per dinamica_nl
 p = struct('m', m, 'b', b, 'k', k, 'beta', beta, 'eta', eta, 'v0', v0, 'g', g);
@@ -64,13 +66,12 @@ patch([T_star,T_simulation,T_simulation,T_star],[LV*(1+0.05),LV*(1+0.05),LV*2,LV
 
 plot(t_nl, y_nl, 'b');
 
-% TODO: togliere questo if. Serve solo a non rompere lo script finché non c'è test_lineare
-if exist('lin', 'var')
-    info_lin = stepinfo(lin.nominale.dy, lin.nominale.t, 'SettlingTimeThreshold', 0.05);
-    fprintf('nominale, lineare:     S%% = %.2f %%, Ta,5%% = %.3f s, e_inf = %g m\n', ...
-        info_lin.Overshoot, info_lin.SettlingTime, W - lin.nominale.dy(end));
-    plot(lin.nominale.t, lin.nominale.dy, 'r--');
-end
+% stesso gradino sul sistema linearizzato
+[y_lin, t_lin] = step(W*F, T_simulation);
+info_lin = stepinfo(y_lin, t_lin, 'SettlingTimeThreshold', 0.05);
+fprintf('nominale, lineare:     S%% = %.2f %%, Ta,5%% = %.3f s, e_inf = %g m\n', ...
+    info_lin.Overshoot, info_lin.SettlingTime, W - y_lin(end));
+plot(t_lin, y_lin, 'r--');
 grid on, zoom on;
 ylim([0,LV*2]);
 xlabel('t [s]');
@@ -81,35 +82,27 @@ exportgraphics(figura_nom, fullfile(cartella_figure, 'p5_prova_nominale.pdf'), '
 
 %% Prova lenta con il solo disturbo d
 
+% stesso d di test_lineare; d e' lento, basta un passo di 1e-2 s
 W = 0;
+d_in = [t_p4 d_p4];
 
-% TODO: prendere variabili dall'output dello script dei segnali quando ci sono
-% Per ora sono scritti qui copiandoli dalla traccia ma vogliamo evitare di duplicare
-tt = (0:1e-2:60)';
-dd = zeros(size(tt));
-for kk = 1:4
-    dd = dd + 2.5e-4*sin(0.2*kk*tt);
-end
-d_in = [tt dd];
-
-out = sim('simulatore_nl', 'StopTime', '60', 'MaxStep', '1e-2');
+out = sim('simulatore_nl', 'StopTime', num2str(t_finale_p4), 'MaxStep', '1e-2');
 t_d = out.y_tilde.Time;
 y_d = squeeze(out.y_tilde.Data);
 
-% attenuazione di d: ampiezza di delta y a regime rispetto a quella di d
-fprintf('solo d: max |d| = %g m, max |delta y| a regime = %g m (non lineare)\n', ...
-    max(abs(dd)), max(abs(y_d(t_d >= 30))));
+% regime: ultimo periodo del disturbo piu' lento (2*pi/0.2 s), come in test_lineare
+t_regime = t_finale_p4 - 2*pi/0.2;
 
+% attenuazione di d: ampiezza di delta y a regime rispetto a quella di d
+fprintf('solo d: max |d| = %g m, max |delta y| a regime = %g m (non lineare), %g m (lineare)\n', ...
+    max(abs(d_p4)), max(abs(y_d(t_d >= t_regime))), max(abs(y_d_p4(t_p4 >= t_regime))));
+
+% nei grafici lunghi si disegna un punto ogni 50 (ind_lungo_p4 di test_lineare)
 figura_d = figure;
 hold on, grid on, zoom on
-plot(tt, dd, 'm');
+plot(t_p4(ind_lungo_p4), d_p4(ind_lungo_p4), 'm');
 plot(t_d, y_d, 'b');
-% TODO: togliere questo if. Serve solo a non rompere lo script finché non c'è test_lineare
-if exist('lin', 'var')
-    fprintf('solo d: max |delta y| a regime = %g m (lineare)\n', ...
-        max(abs(lin.solo_d.dy(lin.solo_d.t >= 30))));
-    plot(lin.solo_d.t, lin.solo_d.dy, 'r--');
-end
+plot(t_p4(ind_lungo_p4), y_d_p4(ind_lungo_p4), 'r--');
 legend('d(t)', 'non lineare', 'linearizzato');
 xlabel('t [s]');
 ylabel('\delta y [m]');
@@ -118,34 +111,23 @@ exportgraphics(figura_d, fullfile(cartella_figure, 'p5_prova_lenta.pdf'), 'Conte
 
 %% Prova con tutti i segnali (w, d, n)
 
+% stessi w, d, n di test_lineare; n e' veloce, serve il passo dt_p4 = 1e-4 s
 W = 5e-3;
-tt = (0:1e-4:60)';
-dd = zeros(size(tt));
-nn = zeros(size(tt));
-for kk = 1:4
-    dd = dd + 2.5e-4*sin(0.2*kk*tt);
-    nn = nn + 5e-5*sin(500*kk*tt);
-end
-d_in = [tt dd];
-n_in = [tt nn];
+d_in = [t_p4 d_p4];
+n_in = [t_p4 n_p4];
 
-out = sim('simulatore_nl', 'StopTime', '60', 'MaxStep', '1e-4');
+out = sim('simulatore_nl', 'StopTime', num2str(t_finale_p4), 'MaxStep', num2str(dt_p4));
 t_tutti = out.y_tilde.Time;
 y_tutti = squeeze(out.y_tilde.Data);
 
 % errore a regime: scostamento massimo di delta y da W dopo il transitorio
-fprintf('tutti i segnali: max |W - delta y| a regime = %g m (non lineare)\n', ...
-    max(abs(W - y_tutti(t_tutti >= 30))));
+fprintf('tutti i segnali: max |W - delta y| a regime = %g m (non lineare), %g m (lineare)\n', ...
+    max(abs(W - y_tutti(t_tutti >= t_regime))), max(abs(W - y_p4(t_p4 >= t_regime))));
 
 figura_tutti = figure;
 hold on, grid on, zoom on
-plot(t_tutti, y_tutti, 'b');
-% TODO: togliere questo if. Serve solo a non rompere lo script finché non c'è test_lineare
-if exist('lin', 'var')
-    fprintf('tutti i segnali: max |W - delta y| a regime = %g m (lineare)\n', ...
-        max(abs(W - lin.tutti.dy(lin.tutti.t >= 30))));
-    plot(lin.tutti.t, lin.tutti.dy, 'r--');
-end
+plot(t_tutti(1:50:end), y_tutti(1:50:end), 'b');
+plot(t_p4(ind_lungo_p4), y_p4(ind_lungo_p4), 'r--');
 legend('non lineare', 'linearizzato', 'Location', 'southeast');
 xlabel('t [s]');
 ylabel('\delta y [m]');
