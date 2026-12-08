@@ -8,7 +8,8 @@ Aprire code come cartella corrente di MATLAB.
   test_lineare     punto 4: richiama regolatore e simula i segnali assegnati
   test_nonlineare  punto 5: richiama test_lineare e ripete le prove sul
                    sistema non lineare (simulatore_nl.slx)
-  main             esegue test_lineare e test_nonlineare
+  main             esegue test_nonlineare (che richiama test_lineare) e
+                   animazione
 
 Non occorre eseguire prima modello e regolatore: test_lineare li richiama.
 Da un'altra cartella usare run('/percorso/progetto/code/test_lineare.m').
