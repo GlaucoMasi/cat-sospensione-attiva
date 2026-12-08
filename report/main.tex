@@ -463,60 +463,122 @@ lineare e' oggetto del punto 5.
 
 
 \section{Test sul sistema non lineare}
+\label{sec:p5_test_nonlineare}
 
-In questa sezione, testiamo l'efficacia del controllore progettato sul modello non lineare con \dots \\
+In questa sezione, testiamo l'efficacia del controllore progettato sul modello non lineare~\eqref{eq:our_system_state_form}. Il regolatore $R(s)$ \`e stato sintetizzato sul sistema linearizzato, che descrive bene il sistema solo vicino all'equilibrio: allontanandosi da $(x_e,u_e)$ il coefficiente di smorzamento $c(v)$ in~\eqref{eq:p1_smorzamento} non \`e pi\`u pari a $b$ e il comportamento in anello chiuso pu\`o discostarsi da quello previsto.
 
-In Figura \dots, mostriamo lo schema a blocchi del sistema in anello chiuso. \dots
+In Figura~\ref{fig:p5_schema_nl}, mostriamo lo schema a blocchi del sistema in anello chiuso, realizzato in Simulink. Il blocco \texttt{fcn} calcola $\dot x=f(x,u)$ e l'integratore, inizializzato in $x(0)=x_e+\delta x_0$, ne ricava lo stato $x$. Il regolatore lavora sulle variabili alle variazioni: riceve $w-\delta y-n$, con $\delta y=y-y_e+d$, e la sua uscita $\delta u$ viene sommata a $u_e$, cosicch\'e al sistema non lineare arriva l'ingresso $u=u_e+\delta u$. Disturbo $d$ e rumore $n$ entrano come nello schema di Figura~\ref{fig:p4_schema}.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
-    \fbox{\parbox{0.35\textwidth}{\vspace{1.9cm} Placeholder \vspace{1.9cm}}}
-    \caption{Caption.}
-    \label{fig:bode_diagram_L}
+    \includegraphics[width=\textwidth, trim={0 170 0 170}, clip]{figs/p5_schema_nl.pdf}
+    \caption{Schema a blocchi Simulink del sistema non lineare in anello chiuso.}
+    \label{fig:p5_schema_nl}
 \end{figure}
 
-\dots
+Prima delle prove abbiamo verificato che la dinamica implementata nel blocco \texttt{fcn} coincida con la $f(x,u)$ di~\eqref{eq:our_system_state_form} (a diverse velocit\`a $v$, anche lontane da $v_e=0$), che $f(x_e,u_e)$ sia nullo a meno dell'errore di macchina e che, con $w=d=n=0$ e $\delta x_0=0$, il sistema resti nell'equilibrio.
 
-Di seguito è riportato \dots in merito alla risposta del sistema a fronte di un ingresso \dots
+\subsection{Prove con i segnali del punto 4}
 
-\begin{figure}[h]
+Ripetiamo sul sistema non lineare le prove della Sezione~\ref{sec:p4_test_lineare}, con $\delta x_0=0$ e gli stessi segnali $w$, $d$, $n$ usati in \texttt{test\_lineare.m}, e confrontiamo ogni risposta con quella del linearizzato.
+
+Iniziamo dal gradino nominale $w(t)=5\cdot10^{-3}\,1(t)$ senza disturbi (Figura~\ref{fig:p5_prova_nominale}). La Tabella~\ref{tab:p5_nominale} confronta le prestazioni misurate sulle due risposte.
+
+\begin{figure}[htbp]
     \centering
-    \fbox{\parbox{0.35\textwidth}{\vspace{1.9cm} Placeholder \vspace{1.9cm}}}
-    \caption{Caption.}
-    \label{fig:bode_diagram_L}
+    \includegraphics[width=0.85\textwidth]{figs/p5_prova_nominale.pdf}
+    \caption{Risposta al gradino nominale del sistema non lineare e del linearizzato, con i vincoli su sovraelongazione e tempo di assestamento.}
+    \label{fig:p5_prova_nominale}
 \end{figure}
 
-\dots
-Si nota che \dots\\
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{l|c|c|c}
+        & $S\%$ & $T_{a,5\%}$ & $|e_\infty|$ \\
+        \hline
+        Non lineare & $14.52\%$ & $0.200\,\mathrm{s}$ & $0.714\,\mathrm{mm}$ \\
+        Linearizzato & $17.25\%$ & $0.205\,\mathrm{s}$ & $0.714\,\mathrm{mm}$ \\
+        \hline
+        Specifica & $\le 20\%$ & $\le 0.30\,\mathrm{s}$ & $\le 1\,\mathrm{mm}$ \\
+    \end{tabular}
+    \caption{Prestazioni sul gradino nominale $W=5\,\mathrm{mm}$.}
+    \label{tab:p5_nominale}
+\end{table}
 
-\dots
+Il valore finale \`e lo stesso, perch\'e a regime $v=0$ e $c(0)=b$: l'errore a regime dipende solo dal guadagno statico, che il modello linearizzato descrive esattamente. Durante il transitorio, invece, la massa si muove e $c(v)>b$: il sistema non lineare \`e pi\`u smorzato e la sovraelongazione scende dal $17.25\%$ al $14.52\%$. Entrambe le risposte rispettano le specifiche.
 
-Rispetto alle simulazioni riguardanti il sistema linearizzato emerge \dots\\
+La prova con il solo disturbo $d$ (Figura~\ref{fig:p5_prova_lenta}) dura $70\,\mathrm{s}$, oltre due periodi del suo armonico pi\`u lento. Nell'ultimo periodo ($2\pi/0.2\simeq31.42\,\mathrm{s}$) il massimo di $|\delta y|$ \`e $0.115\,\mathrm{mm}$, a fronte di un massimo di $|d|$ di $0.808\,\mathrm{mm}$, per entrambi i sistemi. Le velocit\`a in gioco sono cos\`i piccole che $c(v)\simeq b$ e le due risposte sono sovrapposte.
 
-\dots
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/p5_prova_lenta.pdf}
+    \caption{Prova con il solo disturbo $d$ ($w=n=0$): disturbo e uscita del sistema non lineare e del linearizzato.}
+    \label{fig:p5_prova_lenta}
+\end{figure}
 
-Inoltre, è possibile osservare \dots\\
+Infine applichiamo insieme $w$, $d$ e $n$ (Figura~\ref{fig:p5_prova_tutti}), con passo massimo di integrazione $10^{-4}\,\mathrm{s}$ per risolvere il rumore. Nell'ultimo periodo del disturbo lento il massimo di $|w-\delta y|$ \`e $0.830\,\mathrm{mm}$ sia per il sistema non lineare sia per il linearizzato, in accordo con la Sezione~\ref{sec:p4_test_lineare}.
 
-\dots
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/p5_prova_tutti.pdf}
+    \caption{Prova con tutti i segnali $w$, $d$, $n$: uscita del sistema non lineare e del linearizzato.}
+    \label{fig:p5_prova_tutti}
+\end{figure}
 
-\dots
+Con i segnali del punto 4 il sistema resta vicino all'equilibrio e il regolatore si comporta sul sistema non lineare come previsto dal progetto: l'unica differenza visibile \`e la sovraelongazione minore nel transitorio iniziale.
 
-\dots
+\subsection{Condizioni iniziali}
+
+Con $w=d=n=0$, facciamo partire il sistema da $x(0)=x_e+\delta x_0$, con $\delta x_0=[\delta z_0\;\;\delta v_0]^\top$ su una griglia di $11\times 11$ punti, con $\delta z_0\in[-0.3,\,0.3]\,\mathrm{m}$ e $\delta v_0\in[-3,\,3]\,\mathrm{m/s}$. Per ogni punto simuliamo $3\,\mathrm{s}$ e consideriamo che l'uscita converga a $y_e$ se $|\delta y|\le 10^{-4}\,\mathrm{m}$ nell'ultimo mezzo secondo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figs/p5_condizioni_iniziali.pdf}
+    \caption{Condizioni iniziali $\delta x_0$ provate: in verde quelle da cui l'uscita converge a $y_e$.}
+    \label{fig:p5_condizioni_iniziali}
+\end{figure}
+
+Come si vede in Figura~\ref{fig:p5_condizioni_iniziali}, l'uscita converge da tutte le $121$ condizioni iniziali provate. Lontano dall'equilibrio lo smorzamento $c(v)$ \`e maggiore di $b$ e frena ulteriormente il moto, quindi allontanarsi da $x_e$ non compromette la convergenza nell'intervallo esplorato.
+
+\subsection{Range di ampiezze del riferimento}
+
+Applichiamo gradini di riferimento $w(t)=W\cdot 1(t)$ di ampiezza crescente, con $15$ valori di $W$ tra $5\cdot 10^{-3}\,\mathrm{m}$ e $0.5\,\mathrm{m}$ equispaziati in scala logaritmica, e consideriamo il controllore efficace finch\'e la risposta rispetta $S\%\le 20\%$ e $T_{a,5\%}\le 0.30\,\mathrm{s}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/p5_range_W.pdf}
+    \caption{Sovraelongazione e tempo di assestamento del sistema non lineare al variare dell'ampiezza $W$ del gradino, con i limiti delle specifiche.}
+    \label{fig:p5_range_W}
+\end{figure}
+
+In Figura~\ref{fig:p5_range_W}, la sovraelongazione diminuisce al crescere di $W$ (dal $14.52\%$ a $W=5\,\mathrm{mm}$ fino a valori trascurabili per $W\ge 0.07\,\mathrm{m}$), quindi la specifica su $S\%$ \`e sempre rispettata. Il tempo di assestamento, invece, dopo un minimo intorno a $W\simeq 0.036\,\mathrm{m}$ (dove la sovraelongazione scende sotto il $5\%$ e la risposta entra nella fascia gi\`a durante la salita) cresce con $W$: vale $0.295\,\mathrm{s}$ a $W=0.259\,\mathrm{m}$ e $0.349\,\mathrm{s}$ a $W=0.360\,\mathrm{m}$. Le specifiche sono quindi rispettate per ampiezze fino a circa $W\simeq 0.26\,\mathrm{m}$.
+
+Per interpretare il risultato, in Figura~\ref{fig:p5_smorzamento_c} mostriamo l'andamento di $c(v)$: vale $b$ solo per $v=0$ e cresce con $|v|$. Gradini di riferimento pi\`u ampi portano la massa a velocit\`a maggiori, dove lo smorzamento effettivo \`e pi\`u alto di quello del modello linearizzato: la sovraelongazione sparisce, ma la risposta diventa sempre pi\`u lenta fino a superare il limite sul tempo di assestamento.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figs/p5_smorzamento_c.pdf}
+    \caption{Coefficiente di smorzamento non lineare $c(v)$ confrontato con $b=c(0)$.}
+    \label{fig:p5_smorzamento_c}
+\end{figure}
+
+In sintesi, il regolatore progettato sul linearizzato funziona sul sistema non lineare con i segnali assegnati, converge da tutte le condizioni iniziali provate e rispetta le specifiche sul gradino fino a $W\simeq 0.26\,\mathrm{m}$, oltre cinquanta volte l'ampiezza nominale.
 
 
 \section{Punti opzionali}
 
-\subsection{Primo punto}
+\subsection{Animazione}
 
-\dots 
+Lo script \texttt{animazione.m} mostra la dinamica della sospensione controllata. Simula con lo schema di Figura~\ref{fig:p5_schema_nl} il sistema non lineare in risposta a un gradino di riferimento $W=0.1\,\mathrm{m}$, scelto abbastanza ampio da essere visibile nel disegno ma dentro il range trovato nella Sezione~\ref{sec:p5_test_nonlineare}. A ogni istante disegna la massa alla quota $z=z_e+\delta y$, collegata alla base fissa dalla molla e dallo smorzatore, insieme all'andamento di $\delta y(t)$ fino a quell'istante e al valore della forza di controllo $u$.
 
-\subsection{Secondo punto}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/opz_animazione.pdf}
+    \caption{Ultimo frame dell'animazione ($t=2\,\mathrm{s}$): uscita $\delta y(t)$ e posizione della massa rispetto al riferimento (linea tratteggiata).}
+    \label{fig:opz_animazione}
+\end{figure}
 
-\dots
-
-\subsection{Terzo punto}
-
-\dots
+In Figura~\ref{fig:opz_animazione} si vede che la massa si porta in $\delta y_\infty=W F(0)=\frac{6}{7}W\simeq 0.086\,\mathrm{m}$, sotto il riferimento: \`e l'errore a regime dovuto all'assenza di un integratore nel regolatore, gi\`a osservato nella Sezione~\ref{sec:p4_test_lineare}.
 
 \section{Conclusioni}
 

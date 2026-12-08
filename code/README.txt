@@ -1,11 +1,14 @@
 Progetto CAT - Sospensione attiva (MATLAB)
 
-Richiede MATLAB con Control System Toolbox.
+Richiede MATLAB con Control System Toolbox e Simulink.
 Aprire code come cartella corrente di MATLAB.
 
-  modello       punti 1-2: equilibrio, matrici, G e salvataggio del Bode
-  regolatore    punto 3: progetto e verifiche del regolatore
-  test_lineare  punto 4: richiama regolatore e simula i segnali assegnati
+  modello          punti 1-2: equilibrio, matrici, G e salvataggio del Bode
+  regolatore       punto 3: progetto e verifiche del regolatore
+  test_lineare     punto 4: richiama regolatore e simula i segnali assegnati
+  test_nonlineare  punto 5: richiama test_lineare e ripete le prove sul
+                   sistema non lineare (simulatore_nl.slx)
+  main             esegue test_lineare e test_nonlineare
 
 Non occorre eseguire prima modello e regolatore: test_lineare li richiama.
 Da un'altra cartella usare run('/percorso/progetto/code/test_lineare.m').
@@ -27,8 +30,23 @@ Tabella p4_armonici.csv: attenuazioni e ampiezze dei singoli armonici.
 
 I valori stampati di sovraelongazione e assestamento sono nominali,
 senza disturbi. L'errore con sinusoidi e' invece periodico dopo il transitorio.
-main.m richiama anche il punto 5, che in questa copia non e' ancora completo.
-Non usare la sola esecuzione di main.m come prova che il punto 5 sia svolto.
+
+Punto 5:
+  dinamica_nl.m      dinamica non lineare f(x,u)
+  simulatore_nl.slx  anello chiuso con il sistema non lineare (usa R, xe, ue,
+                     ye, W, dx0, d_in, n_in, p dal workspace; d_in e n_in sono
+                     matrici [t, valore])
+  test_nonlineare.m  controllo di dinamica_nl, prova nominale, prova con il
+                     solo d, prova con w, d, n (stessi segnali t_p4, d_p4, n_p4
+                     di test_lineare, confrontati con F, y_d_p4, y_p4),
+                     condizioni iniziali che convergono, range di W
+Figure del punto 5 in report/figs/: p5_*.pdf.
+
+Punto opzionale:
+  animazione.m       richiama regolatore, simula con simulatore_nl.slx un
+                     gradino W = 0.1 m e anima la sospensione (massa, molla,
+                     smorzatore) insieme a delta y(t); salva l'ultimo frame in
+                     report/figs/opz_animazione.pdf
 
 Relazione: compilare report/main.tex dopo la generazione delle figure.
 Ad esempio, dalla cartella report eseguire due volte pdflatex main.tex.
