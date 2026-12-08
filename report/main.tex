@@ -582,6 +582,12 @@ In Figura~\ref{fig:opz_animazione} si vede che la massa si porta in $\delta y_\i
 
 \section{Conclusioni}
 
-\dots
+Abbiamo progettato un regolatore per la sospensione attiva a partire dal modello linearizzato intorno all'equilibrio $z_e=-0.15\,\mathrm{m}$. Le specifiche sull'errore a regime e sull'attenuazione del disturbo hanno fissato il guadagno statico $R_s=9\cdot10^4$; poich\'e il sistema esteso non aveva margine di fase sufficiente nell'intervallo ammissibile per $\omega_c$, abbiamo aggiunto una rete anticipatrice~\eqref{eq:p3_regolatore}, portando l'attraversamento a $\omega_c\simeq25\,\mathrm{rad/s}$ con $M_f\simeq65\degree$.
+
+Sul sistema linearizzato tutte le specifiche sono rispettate (Tabella~\ref{tab:p3_verifica}): $|e_\infty|\le0.857\,\mathrm{mm}$, $S\%=17.25\%$, $T_{a,5}=0.205\,\mathrm{s}$, attenuazione di almeno $16.9\,\mathrm{dB}$ su $d$ e di almeno $42.6\,\mathrm{dB}$ su $n$. Le simulazioni con i segnali del punto 4 confermano questi valori.
+
+Sul sistema non lineare il regolatore si comporta come previsto: con i segnali assegnati le risposte coincidono con quelle del linearizzato, a parte una sovraelongazione minore ($14.52\%$) dovuta allo smorzamento $c(v)\ge b$; l'uscita converge a $y_e$ da tutte le condizioni iniziali esplorate, e le specifiche sul gradino restano soddisfatte fino a $W\simeq0.26\,\mathrm{m}$, oltre il quale lo smorzamento crescente rende la risposta troppo lenta.
+
+Il regolatore non contiene integratori, quindi a un gradino di riferimento resta un errore a regime non nullo, pari a $W/7$: \`e compatibile con la specifica, ma sarebbe eliminabile con un polo nell'origine, a costo di un progetto della fase pi\`u impegnativo. Inoltre l'analisi non considera limiti sulla forza dell'attuatore, non specificati dalla traccia: la rete anticipatrice amplifica le alte frequenze e all'istante del gradino richiede forze molto pi\`u grandi di quelle a regime, quindi su un attuatore reale andrebbe verificata la saturazione.
 
 \end{document}
