@@ -1,40 +1,43 @@
 Progetto CAT - Sospensione attiva (MATLAB)
 
-Punti 1-2 implementati: richiedono MATLAB con Control System Toolbox.
-Dalla cartella code eseguire:
-  modello            calcola modello ed equilibrio senza produrre figure
-  verifica_modello   esegue i controlli dei punti 1-2 e genera il Bode
+Richiede MATLAB con Control System Toolbox.
+Aprire code come cartella corrente di MATLAB.
 
-Da una cartella diversa usare run con il percorso completo dello script,
-ad esempio run('C:/percorso/del/progetto/code/verifica_modello.m').
-I due script risolvono i percorsi a partire dalla propria posizione.
+  modello       punti 1-2: equilibrio, matrici, G e salvataggio del Bode
+  regolatore    punto 3: progetto e verifiche del regolatore
+  test_lineare  punto 4: richiama regolatore e simula i segnali assegnati
 
-modello.m carica parametri.m (unica fonte dei parametri) e lascia nel
-workspace xe, ue, A, B, C, D, G. Espone inoltre ye e le funzioni anonime
-c_smorzamento, f_modello, h_modello per le verifiche del modello.
-Stato x = [z; v]; u e' la forza [N], y = z [m]. G lega delta u a delta y
-con condizioni iniziali incrementali nulle.
+Non occorre eseguire prima modello e regolatore: test_lineare li richiama.
+Da un'altra cartella usare run('/percorso/progetto/code/test_lineare.m').
+modello.m carica parametri.m, unica fonte dei parametri.
 
-verifica_modello.m controlla residuo di equilibrio, Jacobiani numerici,
-corrispondenza tra tf(ss(A,B,C,D)) e G, poli, zeri, stabilita' e guadagno
-statico. Salva report/figs/p2_bode_G.pdf, sovrascrivendo la figura se gia'
-presente. Non richiama regolatore.m o le simulazioni dei punti 4-5.
+test_lineare.m definisce L=R*G, S=1/(1+L), F=L/(1+L).
+Le tre risposte con condizioni iniziali nulle sono F*w, S*d e -F*n.
+Durata 70 s, passo 1e-4 s; nei grafici lunghi sono diradati solo i punti
+disegnati. Il calcolo e lo zoom del rumore mantengono il passo originale.
+Per un controllo di convergenza si puo' dimezzare dt_p4 e confrontare
+risposte ed estremi, senza modificare il regolatore.
 
-Script:
-  parametri.m        parametri della traccia
-  modello.m          punti 1-2: equilibrio, linearizzazione, G(s)
-  verifica_modello.m controlli dei punti 1-2 ed esportazione del Bode
-  regolatore.m       punto 3: progetto del regolatore R(s), da completare
-  test_lineare.m     punto 4: test sul sistema linearizzato, da completare
-  dinamica_nl.m      punto 5: dinamica non lineare f(x,u)
-  test_nonlineare.m  punto 5: controllo di dinamica_nl (fatto);
-                     prove sul sistema non lineare da completare
-  main.m             sequenza completa prevista, non ancora una validazione
+Figure del punto 4 in report/figs/:
+  p4_risposta.pdf   uscita, transitorio ed errore
+  p4_disturbo.pdf   disturbo lento e suo contributo all'uscita
+  p4_rumore.pdf     zoom sul rumore e sul contributo all'uscita
+  p4_schema.png    schema della traccia, copiato senza modifiche
+Tabella p4_armonici.csv: attenuazioni e ampiezze dei singoli armonici.
 
-Per la futura esecuzione completa aprire code in MATLAB ed eseguire main.m,
-solo dopo il completamento di regolatore e simulazioni. main.m non richiama
-verifica_modello.m: il Bode dei punti 1-2 si rigenera separatamente.
+I valori stampati di sovraelongazione e assestamento sono nominali,
+senza disturbi. L'errore con sinusoidi e' invece periodico dopo il transitorio.
+main.m richiama anche il punto 5, che in questa copia non e' ancora completo.
+Non usare la sola esecuzione di main.m come prova che il punto 5 sia svolto.
 
-Per compilare la relazione, dalla cartella report eseguire due volte
-pdflatex main.tex dopo aver generato il Bode. Le altre sezioni della
-relazione contengono ancora i segnaposto del template.
+Relazione: compilare report/main.tex dopo la generazione delle figure.
+Ad esempio, dalla cartella report eseguire due volte pdflatex main.tex.
+Non sono richiesti nuovi pacchetti rispetto al preambolo esistente.
+
+Stato della verifica della copia preparata:
+- risultati del punto 3 ricalcolati indipendentemente dallo stesso regolatore;
+- punto 4 verificato con risposta continua a poli/residui e controllo RK4;
+- figure incluse generate da quei dati; test_lineare le rigenera con lsim;
+- MATLAB non eseguito qui per indisponibilita' dei servizi di licenza;
+- LaTeX non compilato qui per assenza del bundle TeX nella cache.
+Prima del commit eseguire test_lineare in MATLAB e compilare la relazione.
