@@ -167,89 +167,186 @@ In Figura~\ref{fig:p2_bode_G} mostriamo il diagramma di Bode di $G(s)$, dal qual
 
 Le specifiche da soddisfare sono
 \begin{itemize}
-	\item[1)] \dots\\
-	\item[2)] \dots\\
-	....\\
-	\item[6)] \dots.
+	\item[1)] errore a regime $|e_\infty|\le e^\star=1\cdot 10^{-3}\,\mathrm{m}$ in risposta a gradini $w(t)=W\,1(t)$ e $d(t)=D\,1(t)$ con ampiezze $|W|\le W^\star=5\cdot 10^{-3}\,\mathrm{m}$ e $|D|\le D^\star=1\cdot 10^{-3}\,\mathrm{m}$;
+	\item[2)] margine di fase $M_f\ge 60^\circ$;
+	\item[3)] sovraelongazione percentuale $S_\%\le S^\star=20\%$;
+	\item[4)] tempo di assestamento al $5\%$ pari a $T_{a,5}\le T^\star=0.30\,\mathrm{s}$;
+	\item[5)] attenuazione di almeno $A_d=10\,\mathrm{dB}$ del disturbo sull'uscita $d(t)$, con banda $[0,\,0.8]\,\mathrm{rad/s}$;
+	\item[6)] attenuazione di almeno $A_n=30\,\mathrm{dB}$ del rumore di misura $n(t)$, con banda $[500,\,2000]\,\mathrm{rad/s}$.
 \end{itemize}
 %
-Andiamo ad effettuare la mappatura punto per punto le specifiche richieste. \dots  
+Le specifiche 3) e 4) si riferiscono alla risposta al gradino di riferimento in assenza di disturbi e con condizioni iniziali nulle.
 
-Pertanto, in Figura \dots, mostriamo il diagramma di Bode della funzione di trasferimento $G(s)$ con le zone proibite emerse dalla mappatura delle specifiche.
+Andiamo ad effettuare la mappatura punto per punto delle specifiche richieste, esprimendole come vincoli sulla funzione d'anello $L(s)=R(s)G(s)$. Indichiamo con $S(s)=1/(1+L(s))$ la funzione di sensitivit\`a, con $F(s)=L(s)/(1+L(s))$ la funzione di sensitivit\`a complementare e con $\omega_c$ la pulsazione critica di $L(j\omega)$.
 
-\dots
+\textbf{Specifica 1).} Riguarda la precisione statica e vincola il guadagno statico di $L(s)$: viene trattata in Sezione~\ref{sec:static_regulator}.
 
-\begin{figure}[h]
+\textbf{Specifiche 2) e 3).} Per un sistema del secondo ordine con poli complessi coniugati e coefficiente di smorzamento $\xi$ vale $S_\%=100\,e^{-\pi\xi/\sqrt{1-\xi^2}}$, quindi
+\begin{equation}\label{eq:p3_xi_star}
+    S_\%\le S^\star \iff \xi\ge\xi^\star
+    =\frac{\left|\ln\left(S^\star/100\right)\right|}{\sqrt{\pi^2+\ln^2\left(S^\star/100\right)}}\simeq 0.456.
+\end{equation}
+Supponendo che $F(s)$ abbia una coppia di poli complessi coniugati dominanti con pulsazione naturale $\omega_n\approx\omega_c$, vale l'approssimazione $\xi\approx M_f/100$, da cui $M_f\ge 100\,\xi^\star\simeq 45.6^\circ$. Tenendo conto della specifica 2), il vincolo sul margine di fase \`e
+\begin{equation}\label{eq:p3_Mf}
+    M_f\ge \max\{100\,\xi^\star,\;60^\circ\}=60^\circ .
+\end{equation}
+
+\textbf{Specifica 4).} Sotto la stessa ipotesi di poli dominanti, il tempo di assestamento al $5\%$ \`e $T_{a,5}\approx 3/(\xi\omega_n)$. Imponendo $T_{a,5}\le T^\star$ con $\xi\approx M_f/100$ e $\omega_n\approx\omega_c$ si ottiene $M_f\,\omega_c\ge 300/T^\star$ e quindi, con il margine di fase minimo~\eqref{eq:p3_Mf},
+\begin{equation}\label{eq:p3_omega_c_min}
+    \omega_c\ge\omega_{c,\min}=\frac{300}{60\cdot T^\star}\simeq 16.67\,\mathrm{rad/s}.
+\end{equation}
+Si tratta della stessa relazione $M_f\,\omega_c\ge 460/T^\star$ valida per il tempo di assestamento all'$1\%$ ($T_{a,1}\approx 4.6/(\xi\omega_n)$), riscritta per la soglia del $5\%$ richiesta dalla traccia. Il limite~\eqref{eq:p3_omega_c_min} \`e un limite di progetto conservativo, perch\'e \`e calcolato con il margine di fase minimo: con un margine di fase maggiore la stessa relazione darebbe un valore pi\`u basso.
+
+\textbf{Specifica 5).} L'effetto di $d(t)$ sull'uscita \`e descritto da $S(j\omega)$, per cui si richiede $|S(j\omega)|_{\mathrm{dB}}\le -A_d$ nella banda del disturbo. Poich\'e alle pulsazioni in cui $|L(j\omega)|\gg 1$ vale $|S(j\omega)|_{\mathrm{dB}}\approx -|L(j\omega)|_{\mathrm{dB}}$, imponiamo
+\begin{equation}\label{eq:p3_vincolo_d}
+    |L(j\omega)|_{\mathrm{dB}}\ge 10\,\mathrm{dB}\qquad \text{per }\omega\in[0,\,0.8]\,\mathrm{rad/s}.
+\end{equation}
+
+\textbf{Specifica 6).} L'effetto di $n(t)$ sull'uscita \`e descritto da $F(j\omega)$, per cui si richiede $|F(j\omega)|_{\mathrm{dB}}\le -A_n$ nella banda del rumore. Poich\'e alle pulsazioni in cui $|L(j\omega)|\ll 1$ vale $|F(j\omega)|_{\mathrm{dB}}\approx |L(j\omega)|_{\mathrm{dB}}$, imponiamo
+\begin{equation}\label{eq:p3_vincolo_n}
+    |L(j\omega)|_{\mathrm{dB}}\le -30\,\mathrm{dB}\qquad \text{per }\omega\in[500,\,2000]\,\mathrm{rad/s}.
+\end{equation}
+Di conseguenza la pulsazione critica deve soddisfare $\omega_c\le\omega_{c,\max}=500\,\mathrm{rad/s}$.
+
+Riassumendo, la pulsazione critica e la fase di $L(j\omega)$ devono soddisfare
+\begin{equation}\label{eq:p3_intervallo}
+    16.67\,\mathrm{rad/s}\le\omega_c\le 500\,\mathrm{rad/s},
+    \qquad
+    \arg L(j\omega_c)\ge -180^\circ+60^\circ=-120^\circ .
+\end{equation}
+Le relazioni utilizzate per le specifiche 3)--6) sono approssimazioni di progetto: il rispetto delle specifiche viene verificato numericamente sul sistema in anello chiuso al termine della Sezione~\ref{sec:dynamic_regulator}.
+
+Pertanto, in Figura~\ref{fig:p3_bode_G_specifiche}, mostriamo il diagramma di Bode della funzione di trasferimento $G(s)$ con le zone proibite emerse dalla mappatura delle specifiche. Poich\'e la banda di $d(t)$ parte da $\omega=0$, la relativa zona proibita \`e disegnata a partire dall'estremo sinistro del diagramma.
+
+\begin{figure}[htbp]
     \centering
-    \fbox{\parbox{0.35\textwidth}{\vspace{1.9cm} Placeholder \vspace{1.9cm}}}
-    \caption{Caption.}
-    \label{fig:bode_diagram}
+    \includegraphics[width=0.85\textwidth]{figs/p3_bode_G_specifiche.pdf}
+    \caption{Diagramma di Bode di $G(s)$ con le zone proibite: attenuazione di $d(t)$ (rosso), attenuazione di $n(t)$ (verde, modulo), tempo di assestamento (blu) e margine di fase (verde, fase).}
+    \label{fig:p3_bode_G_specifiche}
 \end{figure}
 
-\dots
-
-Si può notare che \dots
-
-\dots
+Si pu\`o notare che il modulo di $G(j\omega)$ \`e inferiore a $-80\,\mathrm{dB}$ a tutte le pulsazioni: $G(s)$ non attraversa mai l'asse a $0\,\mathrm{dB}$ e viola il vincolo~\eqref{eq:p3_vincolo_d}. \`E quindi necessario aumentare il guadagno d'anello. La zona proibita sul diagramma delle fasi va evitata solo alla pulsazione critica $\omega_c$.
 
 \section{Sintesi del regolatore statico}
 \label{sec:static_regulator}
 
-In questa sezione progettiamo il regolatore statico $R_s(s)$ partendo dalle analisi fatte in sezione~\ref{sec:specifications}.
+In questa sezione progettiamo il regolatore statico $R_s(s)$ partendo dalle analisi fatte in Sezione~\ref{sec:specifications}. Fattorizziamo il regolatore come $R(s)=R_s(s)R_d(s)$, dove $R_s(s)$ viene progettato per soddisfare la precisione statica e l'attenuazione del disturbo $d(t)$.
 
-\dots
+La specifica 1) richiede un errore a regime limitato e la traccia non ne richiede l'annullamento: scegliamo quindi un regolatore statico costituito dal solo guadagno, senza poli nell'origine,
+\begin{equation}
+    R_s(s)=\mu_s .
+\end{equation}
+Poich\'e $\mu_s$ viene imposto dalle specifiche, il regolatore dinamico dovr\`a avere guadagno statico unitario, e il guadagno statico della funzione d'anello \`e $\mu=L(0)=\mu_s\,G(0)$.
 
-Dunque, definiamo la funzione estesa $G_e(s) = R_s(s)G(s)$ e, in Figura \dots, mostriamo il suo diagramma di Bode per verificare se e quali zone proibite vengono attraversate.
+Per la specifica 1), dal teorema del valore finale l'errore a regime in risposta ai gradini $w$ e $d$ \`e $e_\infty=(W-D)/(1+\mu)$, quindi nel caso peggiore
+\begin{equation}\label{eq:p3_errore_regime}
+    |e_\infty|\le\frac{W^\star+D^\star}{1+\mu}.
+\end{equation}
+Per rispettare $|e_\infty|\le e^\star$ imponiamo la condizione
+\begin{equation}\label{eq:p3_mu_errore}
+    \mu\ge\frac{W^\star+D^\star}{e^\star}=6
+    \quad\Longrightarrow\quad
+    \mu_s\ge\frac{6}{G(0)}=90000,
+\end{equation}
+che \`e conservativa rispetto a quella esatta ricavabile da~\eqref{eq:p3_errore_regime}, $\mu\ge (W^\star+D^\star)/e^\star-1=5$.
 
-\dots
+Per la specifica 5), il vincolo~\eqref{eq:p3_vincolo_d} richiede $\mu_s\,|G(j\omega)|\ge 10^{A_d/20}$ nella banda di $d(t)$. Valutando $|G(j\omega)|$ in $\omega_{d,\max}=0.8\,\mathrm{rad/s}$ si ottiene
+\begin{equation}\label{eq:p3_mu_disturbo}
+    \mu_s\ge\frac{10^{A_d/20}}{|G(j\,0.8)|}\simeq 47252 .
+\end{equation}
+Nel nostro caso $|G(j\omega)|$ cresce leggermente nella banda di $d(t)$, quindi il valore pi\`u conservativo si ottiene in $\omega=0$: $\mu_s\ge 10^{A_d/20}/G(0)\simeq 47434$.
 
-\begin{figure}[h]
+In entrambi i casi il vincolo pi\`u stringente \`e quello sull'errore a regime~\eqref{eq:p3_mu_errore}. Scegliamo quindi
+\begin{equation}\label{eq:p3_Rs}
+    R_s(s)=\mu_s=\max\{90000,\;47252,\;47434\}=90000 ,
+\end{equation}
+che soddisfa tutte le condizioni.
+
+Dunque, definiamo la funzione estesa $G_e(s) = R_s(s)G(s)$,
+\begin{equation}\label{eq:p3_Ge}
+    G_e(s)=\frac{90000}{300s^2+2500s+15000},
+\end{equation}
+e, in Figura~\ref{fig:p3_bode_Ge_specifiche}, mostriamo il suo diagramma di Bode per verificare se e quali zone proibite vengono attraversate.
+
+\begin{figure}[htbp]
     \centering
-    \fbox{\parbox{0.35\textwidth}{\vspace{1.9cm} Placeholder \vspace{1.9cm}}}
-    \caption{Caption.}
-    \label{fig:bode_diagram}
+    \includegraphics[width=0.85\textwidth]{figs/p3_bode_Ge_specifiche.pdf}
+    \caption{Diagramma di Bode della funzione estesa $G_e(s)$ con le zone proibite e i margini di stabilit\`a.}
+    \label{fig:p3_bode_Ge_specifiche}
 \end{figure}
 
-\dots
- 
-Da Figura \dots, emerge \dots\\
+Dalla Figura~\ref{fig:p3_bode_Ge_specifiche} emerge che le zone proibite sul diagramma delle ampiezze non vengono attraversate: in bassa frequenza $|G_e(j\omega)|$ parte da $G_e(0)=6$, cio\`e circa $15.6\,\mathrm{dB}$, sopra i $10\,\mathrm{dB}$ richiesti. La funzione estesa attraversa l'asse a $0\,\mathrm{dB}$ in $\omega_c\simeq 17.65\,\mathrm{rad/s}$, all'interno dell'intervallo~\eqref{eq:p3_intervallo}, ma con margine di fase $M_f\simeq 29.4^\circ$, inferiore ai $60^\circ$ richiesti.
 
-\dots\\
-
-Inoltre, possiamo notare che \dots
-
-\dots
-
-\dots
-
-\dots
-
+Inoltre, possiamo notare che la fase di $G_e(j\omega)$ \`e decrescente e nell'intervallo ammissibile per $\omega_c$ varia tra $-148.6^\circ$ (in $\omega_{c,\min}$) e $-179.0^\circ$ (in $\omega_{c,\max}$): in nessuna pulsazione dell'intervallo il vincolo $\arg L(j\omega_c)\ge-120^\circ$ \`e rispettato.
 
 \section{Sintesi del regolatore dinamico}
+\label{sec:dynamic_regulator}
 
-In questa sezione, progettiamo il regolatore dinamico $R_d(s)$. 
+In questa sezione, progettiamo il regolatore dinamico $R_d(s)$.
 %
-Dalle analisi fatte in Sezione~\ref{sec:static_regulator}, notiamo di essere nello Scenario di tipo \dots. Dunque, progettiamo $R_d(s)$ riccorrendo a \dots
+Dalle analisi fatte in Sezione~\ref{sec:static_regulator}, notiamo di essere nello Scenario di tipo B: nell'intervallo di pulsazioni ammissibili per $\omega_c$ non esistono pulsazioni in cui la fase di $G_e(j\omega)$ rispetta il vincolo sul margine di fase. Dunque, progettiamo $R_d(s)$ ricorrendo a una rete anticipatrice
+\begin{equation}\label{eq:p3_rete_anticipatrice}
+    R_d(s)=\frac{1+\tau s}{1+\alpha\tau s},\qquad \tau>0,\quad 0<\alpha<1,
+\end{equation}
+che aumenta la fase nell'intervallo di interesse e ha guadagno statico unitario, come richiesto dalla scelta di $\mu_s$.
 
+Scegliamo la pulsazione critica desiderata $\omega_c^\star=25\,\mathrm{rad/s}$, all'interno dell'intervallo~\eqref{eq:p3_intervallo} e vicina all'estremo inferiore per limitare l'amplificazione in alta frequenza, e il margine di fase desiderato $M_f^\star=65^\circ$, con $5^\circ$ di margine rispetto al minimo. Calcoliamo $\tau$ e $\alpha$ con le formule di inversione, imponendo $R_d(j\omega_c^\star)=M^\star e^{j\varphi^\star}$ in modo che $|L(j\omega_c^\star)|=1$ e $\arg L(j\omega_c^\star)=-180^\circ+M_f^\star$. Essendo $|G_e(j\omega_c^\star)|\simeq 0.4905$ e $\arg G_e(j\omega_c^\star)\simeq -160.08^\circ$, si ha
+\begin{equation}\label{eq:p3_M_phi}
+    M^\star=\frac{1}{|G_e(j\omega_c^\star)|}\simeq 2.0386,
+    \qquad
+    \varphi^\star=M_f^\star-180^\circ-\arg G_e(j\omega_c^\star)\simeq 45.08^\circ .
+\end{equation}
+Le condizioni di applicabilit\`a sono verificate: $M^\star>1$, $0<\varphi^\star<90^\circ$ e $\cos\varphi^\star\simeq 0.7061>1/M^\star\simeq 0.4905$. Dalle formule di inversione otteniamo
+\begin{equation}\label{eq:p3_inversione}
+    \tau=\frac{M^\star-\cos\varphi^\star}{\omega_c^\star\sin\varphi^\star}\simeq 0.07526894\,\mathrm{s},
+    \qquad
+    \alpha\tau=\frac{\cos\varphi^\star-\dfrac{1}{M^\star}}{\omega_c^\star\sin\varphi^\star}\simeq 0.01217504\,\mathrm{s},
+\end{equation}
+da cui $\alpha\simeq 0.1618$. Il regolatore complessivo \`e quindi
+\begin{equation}\label{eq:p3_regolatore}
+    R(s)=R_s(s)R_d(s)\simeq 90000\,\frac{1+0.07526894\,s}{1+0.01217504\,s},
+\end{equation}
+con uno zero in $-13.29\,\mathrm{rad/s}$ e un polo in $-82.14\,\mathrm{rad/s}$. Il regolatore \`e fisicamente realizzabile, avendo grado relativo nullo. Non aggiungiamo ulteriori poli in alta frequenza: non sono necessari per la realizzabilit\`a e, come mostrato di seguito, il vincolo~\eqref{eq:p3_vincolo_n} \`e gi\`a rispettato con margine.
 
-In Figura \dots, mostriamo il diagramma di Bode della funzione d'anello $L(s) = R_d(s) G_e(s)$
+In Figura~\ref{fig:p3_bode_L_specifiche}, mostriamo il diagramma di Bode della funzione d'anello $L(s) = R_d(s) G_e(s)$.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
-    \fbox{\parbox{0.35\textwidth}{\vspace{1.9cm} Placeholder \vspace{1.9cm}}}
-    \caption{Caption.}
-    \label{fig:bode_diagram_L}
+    \includegraphics[width=0.85\textwidth]{figs/p3_bode_L_specifiche.pdf}
+    \caption{Diagramma di Bode della funzione d'anello $L(s)$ con le zone proibite e i margini di stabilit\`a.}
+    \label{fig:p3_bode_L_specifiche}
 \end{figure}
 
-\dots
+Possiamo notare che il diagramma delle ampiezze di $L(j\omega)$ non attraversa le zone proibite e che il diagramma delle fasi rispetta il vincolo sul margine di fase in corrispondenza della pulsazione critica: si ha $\omega_c\simeq 25.00\,\mathrm{rad/s}$ e $M_f\simeq 65.0^\circ$, come imposto. Siamo quindi nel caso in cui, realizzata la rete anticipatrice, $\omega_c$ \`e nell'intervallo di specifica e il vincolo sul margine di fase \`e rispettato: procediamo quindi alla verifica delle specifiche. Inoltre $L(s)$ non ha poli a parte reale positiva, il suo diagramma delle ampiezze attraversa una sola volta l'asse a $0\,\mathrm{dB}$, il guadagno statico $\mu=6$ \`e positivo e $M_f>0$: per il criterio di Bode il sistema retroazionato \`e asintoticamente stabile. I poli in anello chiuso risultano infatti $-50.43$ e $-20.02\pm j\,13.01$.
 
-Possiamo notare che \dots
+Poich\'e la mappatura delle specifiche si basa su approssimazioni, verifichiamo infine numericamente le specifiche sulle funzioni $S(s)$ e $F(s)$ del sistema in anello chiuso. L'errore a regime nel caso peggiore, calcolato con~\eqref{eq:p3_errore_regime}, \`e $(W^\star+D^\star)\,|S(0)|\simeq 8.57\cdot 10^{-4}\,\mathrm{m}$. In Figura~\ref{fig:p3_gradino} mostriamo la risposta al gradino $w(t)=W^\star\,1(t)$ in assenza di disturbi e con condizioni iniziali nulle, con i vincoli su sovraelongazione e tempo di assestamento: il valore di regime \`e $W^\star F(0)\simeq 4.29\cdot 10^{-3}\,\mathrm{m}$, la sovraelongazione \`e $S_\%\simeq 17.3\%$ e il tempo di assestamento \`e $T_{a,5}\simeq 0.205\,\mathrm{s}$. Le attenuazioni sono verificate campionando le bande in $1000$ pulsazioni equispaziate e calcolando il massimo di $|S(j\omega)|$ nella banda di $d(t)$ e di $|F(j\omega)|$ nella banda di $n(t)$: si ottengono rispettivamente $-16.9\,\mathrm{dB}$ e $-42.6\,\mathrm{dB}$. I risultati sono riassunti in Tabella~\ref{tab:p3_verifica}.
 
-\dots
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figs/p3_gradino.pdf}
+    \caption{Risposta al gradino $w(t)=W^\star\,1(t)$ del sistema linearizzato in anello chiuso, in assenza di disturbi, con i vincoli su sovraelongazione (rosso) e tempo di assestamento al $5\%$ (verde).}
+    \label{fig:p3_gradino}
+\end{figure}
 
-\dots
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|l|c|c|}
+        \hline
+        & Specifica & Richiesto & Ottenuto \\
+        \hline
+        1) & Errore a regime $|e_\infty|$ & $\le 1\cdot 10^{-3}\,\mathrm{m}$ & $8.57\cdot 10^{-4}\,\mathrm{m}$ \\
+        2) & Margine di fase $M_f$ & $\ge 60^\circ$ & $65.0^\circ$ \\
+        3) & Sovraelongazione $S_\%$ & $\le 20\%$ & $17.3\%$ \\
+        4) & Tempo di assestamento $T_{a,5}$ & $\le 0.30\,\mathrm{s}$ & $0.205\,\mathrm{s}$ \\
+        5) & Attenuazione di $d(t)$ in $[0,\,0.8]\,\mathrm{rad/s}$ & $\ge 10\,\mathrm{dB}$ & $\ge 16.9\,\mathrm{dB}$ \\
+        6) & Attenuazione di $n(t)$ in $[500,\,2000]\,\mathrm{rad/s}$ & $\ge 30\,\mathrm{dB}$ & $\ge 42.6\,\mathrm{dB}$ \\
+        \hline
+    \end{tabular}
+    \caption{Verifica numerica delle specifiche sul sistema linearizzato in anello chiuso. Le attenuazioni delle righe 5) e 6) derivano dal campionamento numerico delle bande in $1000$ pulsazioni equispaziate.}
+    \label{tab:p3_verifica}
+\end{table}
 
-\dots
+Tutte le specifiche sono rispettate. La sovraelongazione ottenuta \`e maggiore di quella prevista dall'approssimazione $\xi\approx M_f/100$: lo zero della rete anticipatrice ha modulo ($13.29\,\mathrm{rad/s}$) minore del modulo della parte reale dei poli complessi coniugati in anello chiuso ($20.02\,\mathrm{rad/s}$), quindi l'ipotesi di poli dominanti non \`e pienamente soddisfatta. Per questo la specifica 3) \`e stata verificata sulla risposta al gradino e non sulla sola approssimazione.
 
 \section{Test sul sistema linearizzato}
 

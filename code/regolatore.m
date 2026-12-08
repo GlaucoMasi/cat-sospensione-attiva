@@ -138,6 +138,9 @@ GG_e = RR_s*GG;
 
 fprintf('Regolatore statico: da errore a regime %.1f, da disturbo d %.1f => RR_s = %.1f\n', ...
     mu_s_error/G_0, mu_s_dist/G_omega_d_MAX, RR_s);
+% [C] solo stampa: |G| cresce leggermente in [0, omega_d_MAX], quindi il
+% valore piu' conservativo per il disturbo d si ha in omega = 0
+fprintf('Regolatore statico: da disturbo d valutato in omega = 0: %.1f\n', mu_s_dist/G_0);
 
 %% Diagrammi di Bode di Ge con specifiche
 % [A] carrello righe 109-149 (zone proibite con patch, margin su Ge)
