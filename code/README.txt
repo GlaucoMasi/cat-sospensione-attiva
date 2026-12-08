@@ -42,6 +42,12 @@ Punto 5:
                      condizioni iniziali che convergono, range di W
 Figure del punto 5 in report/figs/: p5_*.pdf.
 
+Punto opzionale:
+  animazione.m       richiama regolatore, simula con simulatore_nl.slx un
+                     gradino W = 0.1 m e anima la sospensione (massa, molla,
+                     smorzatore) insieme a delta y(t); salva l'ultimo frame in
+                     report/figs/opz_animazione.pdf
+
 Relazione: compilare report/main.tex dopo la generazione delle figure.
 Ad esempio, dalla cartella report eseguire due volte pdflatex main.tex.
 Non sono richiesti nuovi pacchetti rispetto al preambolo esistente.

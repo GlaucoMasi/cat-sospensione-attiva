@@ -567,17 +567,18 @@ In sintesi, il regolatore progettato sul linearizzato funziona sul sistema non l
 
 \section{Punti opzionali}
 
-\subsection{Primo punto}
+\subsection{Animazione}
 
-\dots 
+Lo script \texttt{animazione.m} mostra la dinamica della sospensione controllata. Simula con lo schema di Figura~\ref{fig:p5_schema_nl} il sistema non lineare in risposta a un gradino di riferimento $W=0.1\,\mathrm{m}$, scelto abbastanza ampio da essere visibile nel disegno ma dentro il range trovato nella Sezione~\ref{sec:p5_test_nonlineare}. A ogni istante disegna la massa alla quota $z=z_e+\delta y$, collegata alla base fissa dalla molla e dallo smorzatore, insieme all'andamento di $\delta y(t)$ fino a quell'istante e al valore della forza di controllo $u$.
 
-\subsection{Secondo punto}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/opz_animazione.pdf}
+    \caption{Ultimo frame dell'animazione ($t=2\,\mathrm{s}$): uscita $\delta y(t)$ e posizione della massa rispetto al riferimento (linea tratteggiata).}
+    \label{fig:opz_animazione}
+\end{figure}
 
-\dots
-
-\subsection{Terzo punto}
-
-\dots
+In Figura~\ref{fig:opz_animazione} si vede che la massa si porta in $\delta y_\infty=W F(0)=\frac{6}{7}W\simeq 0.086\,\mathrm{m}$, sotto il riferimento: \`e l'errore a regime dovuto all'assenza di un integratore nel regolatore, gi\`a osservato nella Sezione~\ref{sec:p4_test_lineare}.
 
 \section{Conclusioni}
 
