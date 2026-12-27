@@ -12,6 +12,7 @@ Gli script si possono eseguire anche da soli: ognuno richiama quelli da cui dipe
   test_lineare.m      punto 4: prove sul sistema linearizzato
   test_nonlineare.m   punto 5: prove sul sistema non lineare, condizioni
                       iniziali, range di ampiezze del riferimento
+  luogo_radici.m      opzionale: luogo delle radici
   animazione.m        opzionale: animazione della sospensione
 
   dinamica_nl.m       dinamica non lineare, usata da simulatore_nl.slx

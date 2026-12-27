@@ -29,7 +29,7 @@ Alla consegna vanno aggiunti `report_gruppo_7.pdf` (compilato da `report/main.te
   - rumore n: attenuazione ≥ 30 dB in [500, 2000] rad/s
 - [x] **Punto 4** – test sul linearizzato con w, d, n della traccia
 - [x] **Punto 5** – test sul non lineare (nominale, solo d, tutti i segnali), regione di convergenza delle condizioni iniziali, range di ampiezze del riferimento
-- [x] **Opzionale** – animazione della dinamica
+- [x] **Opzionale** – luogo delle radici e animazione della dinamica
 
 ## Parametri
 
@@ -56,7 +56,7 @@ Per bilanciare il carico, **A** cura anche l'assemblaggio finale della relazione
 | `code/regolatore.m` | B | `R, L` |
 | `code/test_lineare.m` | A | – |
 | `code/dinamica_nl.m`, `code/test_nonlineare.m` | C | – |
-| `code/animazione.m` | C | – |
+| `code/luogo_radici.m`, `code/animazione.m` | C | – |
 
 ### Ordine di lavoro
 

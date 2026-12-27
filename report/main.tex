@@ -567,6 +567,42 @@ In sintesi, il regolatore progettato sul linearizzato funziona sul sistema non l
 
 \section{Punti opzionali}
 
+\subsection{Luogo delle radici}
+
+Il regolatore \`e stato progettato in frequenza. Con il luogo delle radici verifichiamo la stessa scelta nel piano complesso: aggiungiamo un guadagno $k\ge0$ in serie all'anello e osserviamo come si spostano i poli in anello chiuso, prima con il solo regolatore statico e poi con la rete anticipatrice. Il valore $k=1$ corrisponde al progetto. Lo script \`e \texttt{luogo\_radici.m}.
+
+Per due poli complessi coniugati dominanti, le specifiche 3) e 4) individuano una zona del piano complesso. Da $e^{-\xi\omega_n T_{a,5}}\approx 0.05$ e da~\eqref{eq:p3_xi_star} si ottiene
+\begin{equation}\label{eq:opz_zona}
+    \mathrm{Re}(s)=-\xi\omega_n\le\frac{\ln 0.05}{T^\star}\simeq-9.99,
+    \qquad
+    \arccos\xi\le\arccos\xi^\star\simeq 62.9^\circ ,
+\end{equation}
+cio\`e i poli devono stare a sinistra di una retta verticale e dentro un settore attorno al semiasse reale negativo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/opz_luogo_radici.pdf}
+    \caption{Luogo delle radici di $G_e(s)$ (sopra) e di $L(s)$ (sotto), con la zona vietata~\eqref{eq:opz_zona} in rosso e i poli in anello chiuso per $k=1$ (quadrati).}
+    \label{fig:opz_luogo_radici}
+\end{figure}
+
+\textbf{Solo regolatore statico.} $G_e(s)$ ha due poli in $-4.17\pm j\,5.71$ e nessuno zero. I due rami vanno all'infinito lungo la verticale $\mathrm{Re}(s)=-b/(2m)\simeq-4.17$ (Figura~\ref{fig:opz_luogo_radici}, sopra). Aumentare $k$ fa crescere solo la parte immaginaria, quindi riduce $\xi$ e non sposta i poli verso sinistra: per nessun valore del guadagno si entra nella zona ammessa.
+
+\textbf{Con la rete anticipatrice.} $L(s)$ ha $n=3$ poli ($-82.14$ e $-4.17\pm j\,5.71$) e $m=1$ zero ($-13.29$). Per le regole di tracciamento:
+\begin{itemize}
+    \item il luogo ha tre rami: uno termina nello zero e due vanno all'infinito;
+    \item sull'asse reale appartiene al luogo il segmento $[-82.14,\,-13.29]$, i cui punti lasciano alla propria destra tre singolarit\`a (lo zero e i due poli complessi), percorso dal ramo che va dal polo della rete allo zero;
+    \item i due asintoti formano angoli di $\pm90^\circ$ con l'asse reale e lo intersecano in
+    \begin{equation}
+        x_a=\frac{1}{n-m}\left(\sum_{i=1}^{m}z_i-\sum_{i=1}^{n}p_i\right)=\frac{13.29-82.14-2\cdot4.17}{2}\simeq-38.59,
+    \end{equation}
+    dove $-z_i$ e $-p_i$ sono gli zeri e i poli di $L(s)$;
+    \item i rami non si incrociano sull'asse reale: l'unico punto stazionario reale di $\gamma(x)=-D(x)/N(x)$, dove $L=N/D$, \`e $x\simeq-2.74$, che non appartiene al luogo.
+\end{itemize}
+La rete anticipatrice sposta quindi l'asintoto da $-4.17$ a $-38.59$ e piega i due rami complessi verso sinistra, dentro la zona ammessa (Figura~\ref{fig:opz_luogo_radici}, sotto). Per $k=1$ i poli sono $-20.02\pm j\,13.01$ e $-50.43$, tutti nella zona ammessa. Inoltre il luogo resta nel semipiano sinistro per ogni $k\ge 0$, in accordo con il margine di ampiezza infinito di $L(s)$.
+
+La zona~\eqref{eq:opz_zona} vale per due poli dominanti senza zeri. I poli complessi hanno $\xi\simeq0.84$, a cui corrisponderebbe una sovraelongazione quasi nulla: il $17.3\%$ ottenuto in Sezione~\ref{sec:dynamic_regulator} \`e dovuto allo zero in $-13.29$, che la retroazione non sposta e che quindi \`e anche zero di $F(s)$. Con gli stessi poli e lo stesso guadagno statico, ma senza lo zero, la sovraelongazione sarebbe infatti dello $0.65\%$.
+
 \subsection{Animazione}
 
 Lo script \texttt{animazione.m} mostra la dinamica della sospensione controllata. Simula con lo schema di Figura~\ref{fig:p5_schema_nl} il sistema non lineare in risposta a un gradino di riferimento $W=0.1\,\mathrm{m}$, scelto abbastanza ampio da essere visibile nel disegno ma dentro il range trovato nella Sezione~\ref{sec:p5_test_nonlineare}. A ogni istante disegna la massa alla quota $z=z_e+\delta y$, collegata alla base fissa dalla molla e dallo smorzatore, insieme all'andamento di $\delta y(t)$ fino a quell'istante e al valore della forza di controllo $u$.
