@@ -1,4 +1,4 @@
-% Parametri del progetto (Tabella 1 della traccia). Unica fonte: tutti gli script li caricano da qui.
+% Parametri del progetto (Tabella 1 della traccia)
 m   = 300;     % massa [kg]
 b   = 2500;    % smorzamento viscoso [N s/m]
 k   = 15000;   % costante elastica [N/m]

@@ -47,7 +47,7 @@
 \newcommand{\tipology}{b }
 \newcommand{\trace}{1}
 \newcommand{\projectname}{Controllo di una sospensione attiva di un veicolo}
-\newcommand{\group}{\dots}
+\newcommand{\group}{7}
 
 %opening
 \title{ \vspace{-1in}
@@ -57,7 +57,8 @@
 		\\
 		\Large  \strut \projectname\strut
 		\\
-	
+		\Large  \strut Gruppo \group\strut
+		\vspace{-0.4cm}
 }
 \author{Autori: Vicenzi Rebecca, Masi Glauco, Alves Emil }
 \date{}
@@ -177,7 +178,7 @@ Le specifiche da soddisfare sono
 %
 Le specifiche 3) e 4) si riferiscono alla risposta al gradino di riferimento in assenza di disturbi e con condizioni iniziali nulle.
 
-Andiamo ad effettuare la mappatura punto per punto delle specifiche richieste, esprimendole come vincoli sulla funzione d'anello $L(s)=R(s)G(s)$. Indichiamo con $S(s)=1/(1+L(s))$ la funzione di sensitivit\`a, con $F(s)=L(s)/(1+L(s))$ la funzione di sensitivit\`a complementare e con $\omega_c$ la pulsazione critica di $L(j\omega)$.
+Mappiamo le specifiche una per una, esprimendole come vincoli sulla funzione d'anello $L(s)=R(s)G(s)$. Indichiamo con $S(s)=1/(1+L(s))$ la funzione di sensitivit\`a, con $F(s)=L(s)/(1+L(s))$ la funzione di sensitivit\`a complementare e con $\omega_c$ la pulsazione critica di $L(j\omega)$.
 
 \textbf{Specifica 1).} Riguarda la precisione statica e vincola il guadagno statico di $L(s)$: viene trattata in Sezione~\ref{sec:static_regulator}.
 
@@ -216,7 +217,7 @@ Riassumendo, la pulsazione critica e la fase di $L(j\omega)$ devono soddisfare
 \end{equation}
 Le relazioni utilizzate per le specifiche 3)--6) sono approssimazioni di progetto: il rispetto delle specifiche viene verificato numericamente sul sistema in anello chiuso al termine della Sezione~\ref{sec:dynamic_regulator}.
 
-Pertanto, in Figura~\ref{fig:p3_bode_G_specifiche}, mostriamo il diagramma di Bode della funzione di trasferimento $G(s)$ con le zone proibite emerse dalla mappatura delle specifiche. Poich\'e la banda di $d(t)$ parte da $\omega=0$, la relativa zona proibita \`e disegnata a partire dall'estremo sinistro del diagramma.
+In Figura~\ref{fig:p3_bode_G_specifiche} mostriamo il diagramma di Bode della funzione di trasferimento $G(s)$ con le zone proibite emerse dalla mappatura delle specifiche. Poich\'e la banda di $d(t)$ parte da $\omega=0$, la relativa zona proibita \`e disegnata a partire dall'estremo sinistro del diagramma.
 
 \begin{figure}[htbp]
     \centering
@@ -256,13 +257,12 @@ Per la specifica 5), il vincolo~\eqref{eq:p3_vincolo_d} richiede $\mu_s\,|G(j\om
 \end{equation}
 Nel nostro caso $|G(j\omega)|$ cresce leggermente nella banda di $d(t)$, quindi il valore pi\`u conservativo si ottiene in $\omega=0$: $\mu_s\ge 10^{A_d/20}/G(0)\simeq 47434$.
 
-In entrambi i casi il vincolo pi\`u stringente \`e quello sull'errore a regime~\eqref{eq:p3_mu_errore}. Scegliamo quindi
+Il vincolo pi\`u stringente \`e quello sull'errore a regime~\eqref{eq:p3_mu_errore}. Scegliamo quindi
 \begin{equation}\label{eq:p3_Rs}
-    R_s(s)=\mu_s=\max\{90000,\;47252,\;47434\}=90000 ,
+    R_s(s)=\mu_s=\max\{90000,\;47252,\;47434\}=90000 .
 \end{equation}
-che soddisfa tutte le condizioni.
 
-Dunque, definiamo la funzione estesa $G_e(s) = R_s(s)G(s)$,
+Definiamo la funzione estesa $G_e(s) = R_s(s)G(s)$,
 \begin{equation}\label{eq:p3_Ge}
     G_e(s)=\frac{90000}{300s^2+2500s+15000},
 \end{equation}
@@ -284,7 +284,7 @@ Inoltre, possiamo notare che la fase di $G_e(j\omega)$ \`e decrescente e nell'in
 
 In questa sezione, progettiamo il regolatore dinamico $R_d(s)$.
 %
-Dalle analisi fatte in Sezione~\ref{sec:static_regulator}, notiamo di essere nello Scenario di tipo B: nell'intervallo di pulsazioni ammissibili per $\omega_c$ non esistono pulsazioni in cui la fase di $G_e(j\omega)$ rispetta il vincolo sul margine di fase. Dunque, progettiamo $R_d(s)$ ricorrendo a una rete anticipatrice
+Dalle analisi fatte in Sezione~\ref{sec:static_regulator}, notiamo di essere nello Scenario di tipo B: nell'intervallo di pulsazioni ammissibili per $\omega_c$ non esistono pulsazioni in cui la fase di $G_e(j\omega)$ rispetta il vincolo sul margine di fase. Progettiamo quindi $R_d(s)$ come una rete anticipatrice
 \begin{equation}\label{eq:p3_rete_anticipatrice}
     R_d(s)=\frac{1+\tau s}{1+\alpha\tau s},\qquad \tau>0,\quad 0<\alpha<1,
 \end{equation}
@@ -298,13 +298,13 @@ Scegliamo la pulsazione critica desiderata $\omega_c^\star=25\,\mathrm{rad/s}$, 
 \end{equation}
 Le condizioni di applicabilit\`a sono verificate: $M^\star>1$, $0<\varphi^\star<90^\circ$ e $\cos\varphi^\star\simeq 0.7061>1/M^\star\simeq 0.4905$. Dalle formule di inversione otteniamo
 \begin{equation}\label{eq:p3_inversione}
-    \tau=\frac{M^\star-\cos\varphi^\star}{\omega_c^\star\sin\varphi^\star}\simeq 0.07526894\,\mathrm{s},
+    \tau=\frac{M^\star-\cos\varphi^\star}{\omega_c^\star\sin\varphi^\star}\simeq 0.07527\,\mathrm{s},
     \qquad
-    \alpha\tau=\frac{\cos\varphi^\star-\dfrac{1}{M^\star}}{\omega_c^\star\sin\varphi^\star}\simeq 0.01217504\,\mathrm{s},
+    \alpha\tau=\frac{\cos\varphi^\star-\dfrac{1}{M^\star}}{\omega_c^\star\sin\varphi^\star}\simeq 0.012175\,\mathrm{s},
 \end{equation}
 da cui $\alpha\simeq 0.1618$. Il regolatore complessivo \`e quindi
 \begin{equation}\label{eq:p3_regolatore}
-    R(s)=R_s(s)R_d(s)\simeq 90000\,\frac{1+0.07526894\,s}{1+0.01217504\,s},
+    R(s)=R_s(s)R_d(s)\simeq 90000\,\frac{1+0.07527\,s}{1+0.012175\,s},
 \end{equation}
 con uno zero in $-13.29\,\mathrm{rad/s}$ e un polo in $-82.14\,\mathrm{rad/s}$. Il regolatore \`e fisicamente realizzabile, avendo grado relativo nullo. Non aggiungiamo ulteriori poli in alta frequenza: non sono necessari per la realizzabilit\`a e, come mostrato di seguito, il vincolo~\eqref{eq:p3_vincolo_n} \`e gi\`a rispettato con margine.
 
@@ -317,7 +317,7 @@ In Figura~\ref{fig:p3_bode_L_specifiche}, mostriamo il diagramma di Bode della f
     \label{fig:p3_bode_L_specifiche}
 \end{figure}
 
-Possiamo notare che il diagramma delle ampiezze di $L(j\omega)$ non attraversa le zone proibite e che il diagramma delle fasi rispetta il vincolo sul margine di fase in corrispondenza della pulsazione critica: si ha $\omega_c\simeq 25.00\,\mathrm{rad/s}$ e $M_f\simeq 65.0^\circ$, come imposto. Siamo quindi nel caso in cui, realizzata la rete anticipatrice, $\omega_c$ \`e nell'intervallo di specifica e il vincolo sul margine di fase \`e rispettato: procediamo quindi alla verifica delle specifiche. Inoltre $L(s)$ non ha poli a parte reale positiva, il suo diagramma delle ampiezze attraversa una sola volta l'asse a $0\,\mathrm{dB}$, il guadagno statico $\mu=6$ \`e positivo e $M_f>0$: per il criterio di Bode il sistema retroazionato \`e asintoticamente stabile. I poli in anello chiuso risultano infatti $-50.43$ e $-20.02\pm j\,13.01$.
+Possiamo notare che il diagramma delle ampiezze di $L(j\omega)$ non attraversa le zone proibite e che il diagramma delle fasi rispetta il vincolo sul margine di fase in corrispondenza della pulsazione critica: si ha $\omega_c\simeq 25.00\,\mathrm{rad/s}$ e $M_f\simeq 65.0^\circ$, come imposto. $L(s)$ non ha poli a parte reale positiva, il suo diagramma delle ampiezze attraversa una sola volta l'asse a $0\,\mathrm{dB}$, il guadagno statico $\mu=6$ \`e positivo e $M_f>0$: per il criterio di Bode il sistema retroazionato \`e asintoticamente stabile. I poli in anello chiuso risultano infatti $-50.43$ e $-20.02\pm j\,13.01$.
 
 Poich\'e la mappatura delle specifiche si basa su approssimazioni, verifichiamo infine numericamente le specifiche sulle funzioni $S(s)$ e $F(s)$ del sistema in anello chiuso. L'errore a regime nel caso peggiore, calcolato con~\eqref{eq:p3_errore_regime}, \`e $(W^\star+D^\star)\,|S(0)|\simeq 8.57\cdot 10^{-4}\,\mathrm{m}$. In Figura~\ref{fig:p3_gradino} mostriamo la risposta al gradino $w(t)=W^\star\,1(t)$ in assenza di disturbi e con condizioni iniziali nulle, con i vincoli su sovraelongazione e tempo di assestamento: il valore di regime \`e $W^\star F(0)\simeq 4.29\cdot 10^{-3}\,\mathrm{m}$, la sovraelongazione \`e $S_\%\simeq 17.3\%$ e il tempo di assestamento \`e $T_{a,5}\simeq 0.205\,\mathrm{s}$. Le attenuazioni sono verificate campionando le bande in $1000$ pulsazioni equispaziate e calcolando il massimo di $|S(j\omega)|$ nella banda di $d(t)$ e di $|F(j\omega)|$ nella banda di $n(t)$: si ottengono rispettivamente $-16.9\,\mathrm{dB}$ e $-42.6\,\mathrm{dB}$. I risultati sono riassunti in Tabella~\ref{tab:p3_verifica}.
 
@@ -342,7 +342,7 @@ Poich\'e la mappatura delle specifiche si basa su approssimazioni, verifichiamo 
         6) & Attenuazione di $n(t)$ in $[500,\,2000]\,\mathrm{rad/s}$ & $\ge 30\,\mathrm{dB}$ & $\ge 42.6\,\mathrm{dB}$ \\
         \hline
     \end{tabular}
-    \caption{Verifica numerica delle specifiche sul sistema linearizzato in anello chiuso. Le attenuazioni delle righe 5) e 6) derivano dal campionamento numerico delle bande in $1000$ pulsazioni equispaziate.}
+    \caption{Verifica numerica delle specifiche sul sistema linearizzato in anello chiuso.}
     \label{tab:p3_verifica}
 \end{table}
 
@@ -542,7 +542,7 @@ Come si vede in Figura~\ref{fig:p5_condizioni_iniziali}, l'uscita converge da tu
 
 \subsection{Range di ampiezze del riferimento}
 
-Applichiamo gradini di riferimento $w(t)=W\cdot 1(t)$ di ampiezza crescente, con $15$ valori di $W$ tra $5\cdot 10^{-3}\,\mathrm{m}$ e $0.5\,\mathrm{m}$ equispaziati in scala logaritmica, e consideriamo il controllore efficace finch\'e la risposta rispetta $S\%\le 20\%$ e $T_{a,5\%}\le 0.30\,\mathrm{s}$.
+Applichiamo gradini di riferimento $w(t)=W\cdot 1(t)$ di ampiezza crescente, con $15$ valori di $W$ tra $5\cdot 10^{-3}\,\mathrm{m}$ e $0.5\,\mathrm{m}$ equispaziati in scala logaritmica, e consideriamo il controllore efficace finch\'e la risposta rispetta $S\%\le 20\%$ e $T_{a,5\%}\le 0.30\,\mathrm{s}$. Il limite $|e_\infty|\le 10^{-3}\,\mathrm{m}$ non rientra nel criterio, perch\'e la traccia lo assegna solo per $|W|\le 5\cdot10^{-3}\,\mathrm{m}$: l'errore a regime \`e $W/(1+\mu)=W/7$, proporzionale all'ampiezza, e supera $10^{-3}\,\mathrm{m}$ gi\`a per $W>7\cdot 10^{-3}\,\mathrm{m}$, sul sistema non lineare come sul linearizzato.
 
 \begin{figure}[htbp]
     \centering
@@ -551,9 +551,9 @@ Applichiamo gradini di riferimento $w(t)=W\cdot 1(t)$ di ampiezza crescente, con
     \label{fig:p5_range_W}
 \end{figure}
 
-In Figura~\ref{fig:p5_range_W}, la sovraelongazione diminuisce al crescere di $W$ (dal $14.52\%$ a $W=5\,\mathrm{mm}$ fino a valori trascurabili per $W\ge 0.07\,\mathrm{m}$), quindi la specifica su $S\%$ \`e sempre rispettata. Il tempo di assestamento, invece, dopo un minimo intorno a $W\simeq 0.036\,\mathrm{m}$ (dove la sovraelongazione scende sotto il $5\%$ e la risposta entra nella fascia gi\`a durante la salita) cresce con $W$: vale $0.295\,\mathrm{s}$ a $W=0.259\,\mathrm{m}$ e $0.349\,\mathrm{s}$ a $W=0.360\,\mathrm{m}$. Le specifiche sono quindi rispettate per ampiezze fino a circa $W\simeq 0.26\,\mathrm{m}$.
+In Figura~\ref{fig:p5_range_W}, la sovraelongazione diminuisce al crescere di $W$ (dal $14.52\%$ a $W=5\,\mathrm{mm}$ fino a valori trascurabili per $W\ge 0.07\,\mathrm{m}$), quindi la specifica su $S\%$ \`e sempre rispettata. Il tempo di assestamento, invece, dopo un minimo intorno a $W\simeq 0.036\,\mathrm{m}$ (dove la sovraelongazione scende sotto il $5\%$ e la risposta entra nella fascia gi\`a durante la salita) cresce con $W$: vale $0.295\,\mathrm{s}$ a $W=0.259\,\mathrm{m}$ e $0.349\,\mathrm{s}$ a $W=0.360\,\mathrm{m}$. Le specifiche su $S\%$ e $T_{a,5\%}$ sono quindi rispettate per ampiezze fino a circa $W\simeq 0.26\,\mathrm{m}$.
 
-Per interpretare il risultato, in Figura~\ref{fig:p5_smorzamento_c} mostriamo l'andamento di $c(v)$: vale $b$ solo per $v=0$ e cresce con $|v|$. Gradini di riferimento pi\`u ampi portano la massa a velocit\`a maggiori, dove lo smorzamento effettivo \`e pi\`u alto di quello del modello linearizzato: la sovraelongazione sparisce, ma la risposta diventa sempre pi\`u lenta fino a superare il limite sul tempo di assestamento.
+Per interpretare il risultato, in Figura~\ref{fig:p5_smorzamento_c} mostriamo l'andamento di $c(v)$: vale $b$ solo per $v=0$ ed \`e maggiore di $b$ per ogni $v\neq 0$. La crescita con $|v|$ non \`e monotona, a causa del termine in $\sin^2$, ma alle velocit\`a alte prevale il termine quadratico. Gradini di riferimento pi\`u ampi portano la massa a velocit\`a maggiori, dove lo smorzamento effettivo \`e pi\`u alto di quello del modello linearizzato: la sovraelongazione sparisce, ma la risposta diventa sempre pi\`u lenta fino a superare il limite sul tempo di assestamento.
 
 \begin{figure}[htbp]
     \centering
@@ -562,7 +562,7 @@ Per interpretare il risultato, in Figura~\ref{fig:p5_smorzamento_c} mostriamo l'
     \label{fig:p5_smorzamento_c}
 \end{figure}
 
-In sintesi, il regolatore progettato sul linearizzato funziona sul sistema non lineare con i segnali assegnati, converge da tutte le condizioni iniziali provate e rispetta le specifiche sul gradino fino a $W\simeq 0.26\,\mathrm{m}$, oltre cinquanta volte l'ampiezza nominale.
+In sintesi, il regolatore progettato sul linearizzato funziona sul sistema non lineare con i segnali assegnati, converge da tutte le condizioni iniziali provate e rispetta le specifiche su sovraelongazione e tempo di assestamento fino a $W\simeq 0.26\,\mathrm{m}$, oltre cinquanta volte l'ampiezza nominale.
 
 
 \section{Punti opzionali}
@@ -582,12 +582,12 @@ In Figura~\ref{fig:opz_animazione} si vede che la massa si porta in $\delta y_\i
 
 \section{Conclusioni}
 
-Abbiamo progettato un regolatore per la sospensione attiva a partire dal modello linearizzato intorno all'equilibrio $z_e=-0.15\,\mathrm{m}$. Le specifiche sull'errore a regime e sull'attenuazione del disturbo hanno fissato il guadagno statico $R_s=9\cdot10^4$; poich\'e il sistema esteso non aveva margine di fase sufficiente nell'intervallo ammissibile per $\omega_c$, abbiamo aggiunto una rete anticipatrice~\eqref{eq:p3_regolatore}, portando l'attraversamento a $\omega_c\simeq25\,\mathrm{rad/s}$ con $M_f\simeq65\degree$.
+Abbiamo progettato un regolatore per la sospensione attiva a partire dal modello linearizzato intorno all'equilibrio $z_e=-0.15\,\mathrm{m}$. La specifica sull'errore a regime, pi\`u stringente di quella sull'attenuazione del disturbo, ha fissato il guadagno statico $R_s=9\cdot10^4$; poich\'e il sistema esteso non aveva margine di fase sufficiente nell'intervallo ammissibile per $\omega_c$, abbiamo aggiunto una rete anticipatrice~\eqref{eq:p3_regolatore}, portando l'attraversamento a $\omega_c\simeq25\,\mathrm{rad/s}$ con $M_f\simeq65\degree$.
 
 Sul sistema linearizzato tutte le specifiche sono rispettate (Tabella~\ref{tab:p3_verifica}): $|e_\infty|\le0.857\,\mathrm{mm}$, $S\%=17.25\%$, $T_{a,5}=0.205\,\mathrm{s}$, attenuazione di almeno $16.9\,\mathrm{dB}$ su $d$ e di almeno $42.6\,\mathrm{dB}$ su $n$. Le simulazioni con i segnali del punto 4 confermano questi valori.
 
-Sul sistema non lineare il regolatore si comporta come previsto: con i segnali assegnati le risposte coincidono con quelle del linearizzato, a parte una sovraelongazione minore ($14.52\%$) dovuta allo smorzamento $c(v)\ge b$; l'uscita converge a $y_e$ da tutte le condizioni iniziali esplorate, e le specifiche sul gradino restano soddisfatte fino a $W\simeq0.26\,\mathrm{m}$, oltre il quale lo smorzamento crescente rende la risposta troppo lenta.
+Sul sistema non lineare il regolatore si comporta come previsto: con i segnali assegnati le risposte coincidono con quelle del linearizzato, a parte una sovraelongazione minore ($14.52\%$) dovuta allo smorzamento $c(v)\ge b$; l'uscita converge a $y_e$ da tutte le condizioni iniziali esplorate, e le specifiche su sovraelongazione e tempo di assestamento restano soddisfatte fino a $W\simeq0.26\,\mathrm{m}$, oltre il quale lo smorzamento crescente rende la risposta troppo lenta.
 
-Il regolatore non contiene integratori, quindi a un gradino di riferimento resta un errore a regime non nullo, pari a $W/7$: \`e compatibile con la specifica, ma sarebbe eliminabile con un polo nell'origine, a costo di un progetto della fase pi\`u impegnativo. Inoltre l'analisi non considera limiti sulla forza dell'attuatore, non specificati dalla traccia: la rete anticipatrice amplifica le alte frequenze e all'istante del gradino richiede forze molto pi\`u grandi di quelle a regime, quindi su un attuatore reale andrebbe verificata la saturazione.
+Il regolatore non contiene integratori, quindi a un gradino di riferimento resta un errore a regime non nullo, pari a $W/7$: \`e compatibile con la specifica, ma sarebbe eliminabile con un polo nell'origine, a costo di un progetto della fase pi\`u impegnativo. Inoltre l'analisi non considera limiti sulla forza dell'attuatore, non specificati dalla traccia: la rete anticipatrice amplifica le alte frequenze e all'istante del gradino nominale richiede $\delta u\simeq 2782\,\mathrm{N}$, contro i circa $64\,\mathrm{N}$ di regime ($k\,\delta y_\infty$), quindi su un attuatore reale andrebbe verificata la saturazione.
 
 \end{document}

@@ -1,4 +1,4 @@
-% Punto 5 (C): prove sul modello non lineare (nominale, solo d, tutti i segnali),
+% Punto 5: prove sul modello non lineare (nominale, solo d, tutti i segnali),
 % regione di convergenza delle condizioni iniziali, range di ampiezze del riferimento.
 % Richiama test_lineare, da cui prende F, i segnali t_p4, d_p4, n_p4 e le risposte
 % lineari y_d_p4 e y_p4 per il confronto.
@@ -210,7 +210,8 @@ W = 5e-3;
 
 %% Smorzamento non lineare c(v)
 
-% c(v) cresce con |v|: con gradini più grandi le velocità sono maggiori
+% c(v) > b per v ~= 0 (crescita non monotona, per il sin^2, ma quadratica ad
+% alte velocità): con gradini più grandi le velocità sono maggiori
 % e il sistema non lineare è più smorzato del linearizzato (c(0) = b)
 v_c = linspace(-1, 1, 500);
 c_v = c_smorzamento(v_c);
