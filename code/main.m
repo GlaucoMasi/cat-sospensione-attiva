@@ -1,6 +1,5 @@
-% Esegue tutto il progetto nell'ordine giusto.
-% test_lineare non e' chiamato qui: lo richiama gia' test_nonlineare, che usa
-% i suoi risultati per il confronto (chiamarlo anche qui lo eseguirebbe due volte).
+% Esegue tutto il progetto.
 clear; close all; clc;
-test_nonlineare;
+test_nonlineare; % richiama a catena test_lineare, regolatore e modello
+luogo_radici;
 animazione;

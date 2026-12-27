@@ -1,6 +1,6 @@
 # CAT – Sospensione attiva
 
-Progetto di **Controlli Automatici T** (prof. Notarstefano), Tipologia b – Traccia 1: controllo di una sospensione attiva di un veicolo.
+Progetto del **Gruppo 7** di **Controlli Automatici T** (prof. Notarstefano), Tipologia b – Traccia 1: controllo di una sospensione attiva di un veicolo.
 
 La traccia completa è in [`traccia/sospensione_attiva_1.md`](traccia/sospensione_attiva_1.md); il template della relazione è già in `report/main.tex`.
 
@@ -14,22 +14,22 @@ code/          script MATLAB + README.txt con gli script da eseguire (main.m ese
 traccia/       testo della traccia in Markdown (non va consegnato)
 ```
 
-Alla consegna vanno aggiunti `report_gruppo_XX.pdf` (compilato da `report/main.tex`), `report/` e `code/`.
+Alla consegna vanno aggiunti `report_gruppo_7.pdf` (compilato da `report/main.tex`), `report/` e `code/`.
 
 ## Punti del progetto
 
-- [ ] **Punto 1** – forma di stato, coppia di equilibrio (xₑ, uₑ) da zₑ = −0.15 m, linearizzazione (A, B, C, D)
-- [ ] **Punto 2** – funzione di trasferimento G(s)
-- [ ] **Punto 3** – progetto del regolatore (statico + dinamico) per le specifiche:
+- [x] **Punto 1** – forma di stato, coppia di equilibrio (xₑ, uₑ) da zₑ = −0.15 m, linearizzazione (A, B, C, D)
+- [x] **Punto 2** – funzione di trasferimento G(s)
+- [x] **Punto 3** – progetto del regolatore (statico + dinamico) per le specifiche:
   - errore a regime |e∞| ≤ 10⁻³ m con gradini |W| ≤ 5·10⁻³ m e |D| ≤ 10⁻³ m
   - margine di fase Mf ≥ 60°
   - sovraelongazione S% ≤ 20%
   - tempo di assestamento Ta,5% ≤ 0.30 s
   - disturbo d: attenuazione ≥ 10 dB in [0, 0.8] rad/s
   - rumore n: attenuazione ≥ 30 dB in [500, 2000] rad/s
-- [ ] **Punto 4** – test sul linearizzato con w, d, n della traccia
-- [ ] **Punto 5** – test sul non lineare (nominale, solo d, tutti i segnali), regione di convergenza delle condizioni iniziali, range di ampiezze del riferimento
-- [ ] **Opzionale** – animazione della dinamica
+- [x] **Punto 4** – test sul linearizzato con w, d, n della traccia
+- [x] **Punto 5** – test sul non lineare (nominale, solo d, tutti i segnali), regione di convergenza delle condizioni iniziali, range di ampiezze del riferimento
+- [x] **Opzionale** – luogo delle radici e animazione della dinamica
 
 ## Parametri
 
@@ -56,6 +56,7 @@ Per bilanciare il carico, **A** cura anche l'assemblaggio finale della relazione
 | `code/regolatore.m` | B | `R, L` |
 | `code/test_lineare.m` | A | – |
 | `code/dinamica_nl.m`, `code/test_nonlineare.m` | C | – |
+| `code/luogo_radici.m`, `code/animazione.m` | C | – |
 
 ### Ordine di lavoro
 

@@ -11,7 +11,7 @@ Tutti i numeri vengono dall'esecuzione dello script (MATLAB R2026b).
 - Le slide del Lab 8 riportano a piè di pagina "Parte 9" e sono numerate da 1 a 7: i numeri citati qui sono quelli.
 - I numeri di slide sono stati ricontrollati sul testo delle slide. Dove una spiegazione è nostra e non delle slide, è scritto esplicitamente.
 
-**Classificazione usata anche nei commenti del codice**
+**Classificazione usata in questa guida**
 
 - **[A]** ripreso direttamente dal materiale del corso
 - **[B]** procedimento del corso adattato alla nostra traccia

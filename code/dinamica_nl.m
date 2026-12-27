@@ -1,5 +1,5 @@
 function dot_x = dinamica_nl(x, u, p)
-% Punto 5 (C): dinamica non lineare della sospensione, x = [z; v].
+% Punto 5: dinamica non lineare della sospensione, x = [z; v].
 % p: struct con i parametri di parametri.m (m, b, k, beta, eta, v0, g)
 
 % smorzatore non lineare c(v)
