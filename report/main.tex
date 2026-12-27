@@ -351,75 +351,54 @@ Tutte le specifiche sono rispettate. La sovraelongazione ottenuta \`e maggiore d
 \section{Test sul sistema linearizzato}
 \label{sec:p4_test_lineare}
 
-Testiamo il regolatore della Sezione~\ref{sec:dynamic_regulator} sul modello
-linearizzato, con condizioni iniziali incrementali nulle e i segnali del punto 4:
+In questa sezione, testiamo il regolatore sul sistema linearizzato, con condizioni iniziali nulle e i segnali (in metri)
 \begin{align}
  w(t)&=5\cdot10^{-3}\,1(t),\\
  d(t)&=\sum_{j=1}^{4}2.5\cdot10^{-4}\sin(0.2jt),\\
- n(t)&=\sum_{j=1}^{4}5\cdot10^{-5}\sin(500jt).
+ n(t)&=\sum_{j=1}^{4}5\cdot10^{-5}\sin(500jt),
 \end{align}
-Tutti i segnali sono espressi in metri. Il disturbo $d$ e' additivo sull'uscita,
-mentre $n$ entra con segno negativo all'ingresso del regolatore.
-Lo schema e' riportato in Figura~\ref{fig:p4_schema}.
+applicati allo schema di Figura~\ref{fig:p4_schema}.
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.85\textwidth]{figs/p4_schema.png}
- \caption{Schema di controllo della traccia: $e=w-\delta y$ e $\delta u=R(e-n)$.}
+ \caption{Schema di controllo: $e=w-\delta y$ e $\delta u=R(e-n)$.}
  \label{fig:p4_schema}
 \end{figure}
 
-Ponendo $L=RG$, $S=1/(1+L)$ e $F=L/(1+L)$, dalle equazioni
-$\delta Y=G\delta U+D$ e $\delta U=R(W-\delta Y-N)$ ricaviamo
+Dalle equazioni $\delta Y=G\,\delta U+D$ e $\delta U=R(W-\delta Y-N)$, dove $W$, $D$, $N$ sono le trasformate dei segnali, ricaviamo
 \begin{equation}\label{eq:p4_uscita}
- \delta Y=FW+SD-FN.
+ \delta Y=FW+SD-FN,
+ \qquad
+ E=W-\delta Y=SW-SD+FN.
 \end{equation}
-In questa formula $W,D,N$ indicano le trasformate dei segnali del punto 4.
-Per il principio di sovrapposizione, simuliamo separatamente i tre contributi
-e poi li sommiamo. L'errore di inseguimento e la forza incrementale sono
-\begin{align}
- E&=W-\delta Y=SW-SD+FN,\\
- \delta U&=RS(W-D-N).
-\end{align}
-Il rumore non va sommato direttamente all'uscita fisica: il suo effetto su di
-essa e' descritto da $-F$. Anche $d$ non va applicato come forza in ingresso a $G$.
+Per il principio di sovrapposizione, simuliamo separatamente i tre contributi con \texttt{lsim} e li sommiamo. Il periodo dell'armonico pi\`u lento di $d$ \`e $2\pi/0.2\simeq31.42\,\mathrm{s}$, quello dell'armonico pi\`u veloce di $n$ \`e $2\pi/2000\simeq3.14\,\mathrm{ms}$: usiamo quindi un orizzonte di $70\,\mathrm{s}$ con passo $10^{-4}\,\mathrm{s}$.
 
-Lo script \texttt{test\_lineare.m} usa \texttt{lsim} per i tre contributi,
-con passo $\Delta t=10^{-4}\,\mathrm{s}$ e orizzonte di $70\,\mathrm{s}$.
-Il periodo del disturbo piu' lento e' $2\pi/0.2\simeq31.42\,\mathrm{s}$,
-mentre quello del rumore piu' veloce e' $2\pi/2000\simeq3.14\,\mathrm{ms}$:
-servono quindi una vista temporale lunga e uno zoom per il rumore.
-Le figure e i valori riportati sono stati verificati anche mediante il
-calcolo indipendente della risposta del modello razionale ai gradini e alle
-sinusoidi, includendo i transitori necessari a rispettare le condizioni iniziali.
-
-In Figura~\ref{fig:p4_risposta} riportiamo riferimento, uscita complessiva,
-transitorio iniziale ed errore. In assenza di disturbi il valore finale e'
+In Figura~\ref{fig:p4_risposta} mostriamo la risposta complessiva. Senza disturbi il valore finale \`e
 \begin{equation}
- \delta y_\infty=W F(0)=5\cdot10^{-3}\frac67
- =4.286\cdot10^{-3}\,\mathrm{m}.
+ \delta y_\infty=W^\star F(0)=5\cdot10^{-3}\cdot\frac67
+ \simeq 4.286\cdot10^{-3}\,\mathrm{m},
 \end{equation}
-Rimane quindi un errore nominale di $0.714\,\mathrm{mm}$, coerente con
-l'assenza di un integratore. Con i disturbi sinusoidali non esiste in generale
-un valore finale costante: dopo il transitorio permane un andamento periodico.
-Nell'ultimo periodo del disturbo lento della simulazione, il massimo valore
-campionato di $|e|$ e' circa $0.830\,\mathrm{mm}$. Questo dato descrive la prova
-assegnata e non sostituisce la verifica dell'errore a regime per gradini svolta
-nel punto 3. Analogamente, sovraelongazione e assestamento vanno misurati sul
-gradino nominale senza disturbi: si confermano circa $17.25\%$ e $0.205\,\mathrm{s}$.
+con un errore di $0.714\,\mathrm{mm}$, dovuto all'assenza di un integratore. Con $d$ e $n$ l'uscita non tende a un valore costante, ma oscilla attorno a $\delta y_\infty$: nell'ultimo periodo di $d$ il massimo di $|e|$ \`e $0.830\,\mathrm{mm}$.
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.9\textwidth]{figs/p4_risposta.pdf}
- \caption{Risposta con tutti i segnali, confronto iniziale con la risposta
- nominale ed errore di inseguimento. Nelle viste lunghe sono ridotti soltanto
- i punti disegnati; lo zoom risolve il transitorio.}
+ \caption{Risposta con tutti i segnali, transitorio iniziale a confronto con la risposta al solo riferimento ed errore di inseguimento.}
  \label{fig:p4_risposta}
 \end{figure}
 
-Le Figure~\ref{fig:p4_disturbo} e~\ref{fig:p4_rumore} isolano rispettivamente
-$Sd$ e $-Fn$. Dopo il transitorio, il massimo contributo campionato del
-disturbo e' circa $0.115\,\mathrm{mm}$, mentre quello del rumore e' circa
-$0.417\,\mathrm{\mu m}$. Le attenuazioni dei singoli armonici sono calcolate
-direttamente come $-20\log_{10}|S(j\omega)|$ e $-20\log_{10}|F(j\omega)|$.
+Nelle Figure~\ref{fig:p4_disturbo} e~\ref{fig:p4_rumore} isoliamo i contributi di $d$ e $n$. A regime, il contributo di $d$ all'uscita non supera $0.115\,\mathrm{mm}$ e quello di $n$ non supera $0.417\,\mathrm{\mu m}$. La Tabella~\ref{tab:p4_armonici} riporta l'attenuazione di ogni armonico, $-20\log_{10}|S(j\omega)|$ per $d$ e $-20\log_{10}|F(j\omega)|$ per $n$.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.85\textwidth]{figs/p4_disturbo.pdf}
+ \caption{Disturbo $d(t)$ e suo contributo all'uscita.}
+ \label{fig:p4_disturbo}
+\end{figure}
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.85\textwidth]{figs/p4_rumore.pdf}
+ \caption{Rumore $n(t)$ e suo contributo all'uscita negli ultimi $40\,\mathrm{ms}$.}
+ \label{fig:p4_rumore}
+\end{figure}
 \begin{table}[htbp]
  \centering
  \begin{tabular}{c|r|r|r}
@@ -435,31 +414,11 @@ direttamente come $-20\log_{10}|S(j\omega)|$ e $-20\log_{10}|F(j\omega)|$.
  $n$ & 1500 & 0.04119 & 61.68\\
  $n$ & 2000 & 0.02318 & 66.68
  \end{tabular}
- \caption{Ampiezze di regime dei singoli armonici: ingresso di $250\,\mu$m
- per ciascun armonico di $d$ e di $50\,\mu$m per ciascun armonico di $n$.
- Le ampiezze non sono i massimi della somma temporale dei quattro armonici.}
+ \caption{Ampiezza a regime e attenuazione dei singoli armonici, di ampiezza $250\,\mu$m per $d$ e $50\,\mu$m per $n$.}
  \label{tab:p4_armonici}
 \end{table}
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=0.85\textwidth]{figs/p4_disturbo.pdf}
- \caption{Disturbo assegnato e contributo filtrato da $S$, su scale verticali distinte.}
- \label{fig:p4_disturbo}
-\end{figure}
-\begin{figure}[htbp]
- \centering
- \includegraphics[width=0.85\textwidth]{figs/p4_rumore.pdf}
- \caption{Rumore assegnato e contributo filtrato da $-F$: zoom negli ultimi
- $40\,\mathrm{ms}$, su scale verticali distinte.}
- \label{fig:p4_rumore}
-\end{figure}
 
-La prova conferma l'attenuazione dei segnali assegnati: $S$ riduce gli
-armonici a bassa pulsazione del disturbo e $F$ riduce quelli ad alta
-pulsazione del rumore, con le prestazioni nominali gia' verificate nel punto 3.
-Il test resta relativo al modello lineare e non include saturazioni
-dell'attuatore, non specificate dalla traccia. La verifica sul modello non
-lineare e' oggetto del punto 5.
+Le attenuazioni superano i $10\,\mathrm{dB}$ richiesti per $d$ e i $30\,\mathrm{dB}$ richiesti per $n$ a tutte le pulsazioni dei due segnali.
 
 
 \section{Test sul sistema non lineare}
